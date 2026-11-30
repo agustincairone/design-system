@@ -10,6 +10,8 @@ export function LoginScreen({
   description,
   onLogin,
   buttonLabel = "Continuar con Google",
+  busy = false,
+  busyLabel = "Entrando...",
 }: {
   /** el emoji de la app como imagen, ej: <img src="/emoji-gift.png" alt="🎁" className="size-12" /> */
   icon?: React.ReactNode
@@ -17,6 +19,9 @@ export function LoginScreen({
   description?: string
   onLogin: () => void
   buttonLabel?: string
+  /** mientras se abre la ventana de Google: el botón se apaga y dice "Entrando..." */
+  busy?: boolean
+  busyLabel?: string
 }) {
   return (
     <div data-slot="login-screen" className="flex min-h-dvh items-center justify-center bg-background p-box-m text-foreground">
@@ -24,7 +29,7 @@ export function LoginScreen({
         {icon}
         <h1 className="title-box">{name}</h1>
         {description && <p className="text-sm text-muted-foreground">{description}</p>}
-        <Button className="mt-box-m w-full" onClick={onLogin}><GoogleIcon /> {buttonLabel}</Button>
+        <Button className="mt-box-m w-full" onClick={onLogin} disabled={busy}><GoogleIcon /> {busy ? busyLabel : buttonLabel}</Button>
       </div>
     </div>
   )

@@ -102,7 +102,7 @@ export function ListasSection() {
         <Demo uses={["cards/share-link-card"]} label="Compartir con un link (de wishlist): sin compartir, el botón para crear el link; compartido, el link en una caja gris, Copiar y Compartir, ver cómo la ven y dejar de compartir en rojo">
           <ShareLinkDemo />
         </Demo>
-        <Demo uses={["cards/profile-card"]} label="Perfil: quién sos, las filas que la app quiera (ej: Tema) y Cerrar sesión, en una caja blanca con divisores">
+        <Demo uses={["cards/profile-card"]} label="Perfil: quién sos, las filas que la app quiera (ej: Tema) y Cerrar sesión, en una caja blanca con divisores. Si la app lo permite, abajo Eliminar cuenta en rojo">
           <ProfileDemo />
         </Demo>
         <Demo uses={["ui/icon-list"]} label="Lista con ícono (de gesture): el ícono del color de la app, o un emoji, a la izquierda y el texto a la derecha. Con título, el texto va abajo en gris">

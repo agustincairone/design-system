@@ -4,6 +4,11 @@ export type Version = { v: string; date: string; items: string[] }
 
 export const VERSIONS: Version[] = [
   {
+    v: "v0.56.0",
+    date: "30/11",
+    items: ["Perfil con \"Eliminar cuenta\" opcional (`onDeleteAccount`) e inicio de sesión con \"Entrando...\" (`busy`), para pasar todas las apps a estas piezas."],
+  },
+  {
     v: "v0.55.0",
     date: "30/11",
     items: [

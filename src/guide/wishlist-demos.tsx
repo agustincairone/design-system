@@ -79,7 +79,7 @@ export function ShareLinkDemo() {
 export function ProfileDemo() {
   return (
     <div className="w-full max-w-md">
-      <ProfileCard name="Agustín" email="nombre@mail.com" onLogout={() => {}}>
+      <ProfileCard name="Agustín" email="nombre@mail.com" onLogout={() => {}} onDeleteAccount={() => {}}>
         <ProfileRow label="Tema"><span className="text-sm text-muted-foreground">Claro</span></ProfileRow>
       </ProfileCard>
     </div>
