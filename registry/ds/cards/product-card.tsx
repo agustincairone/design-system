@@ -8,8 +8,9 @@ import { LinkCategory, domainOf } from "@/components/cards/link-card"
 // Fichas de un producto (diseño de wishlist, con la forma de las fichas del sistema): fondo `tile`,
 // la foto cuadrada entera (contain) con el zoom que se le dio, el nombre (hasta 2 líneas), editar y borrar,
 // y la categoría con la estrellita ✸ del color de la app.
-// - ProductCard: la ficha de la grilla (8px de relleno), con buscar en Google Lens y abrir el link encima de la foto,
-//   en gris clarito (`secondary`) porque las fotos de productos suelen tener fondo blanco.
+// - ProductCard: la ficha de la grilla (8px de relleno). Abajo de todo, el botón "Buscar producto" (Google Lens)
+//   de todo el ancho; si el producto tiene link, el botón para abrirlo va encima de la foto, en gris clarito
+//   (`secondary`) porque las fotos de productos suelen tener fondo blanco. Sin onEdit/onDelete queda solo para ver.
 // - ProductRow: la fila de la lista (foto de 64px), con buscar, abrir, editar y borrar a la derecha del nombre.
 // - ProductPhoto: la foto sola (también va adentro de ImagePasteBox y del resumen antes de guardar).
 
@@ -87,15 +88,16 @@ function Actions({ item, onEdit, onDelete, links }: Handlers & { item: ProductIt
 
 const titleOf = (item: ProductItem) => item.title || (item.url ? domainOf(item.url) : "Sin nombre")
 
-export function ProductCard({ item, onEdit, onDelete, className }: Handlers & { item: ProductItem; className?: string }) {
+export function ProductCard({ item, onEdit, onDelete, searchLabel = "Buscar producto", className }: Handlers & { item: ProductItem; searchLabel?: string; className?: string }) {
   return (
     <div data-slot="product-card" className={cn("flex min-w-0 flex-col gap-2 rounded-box-s bg-tile p-box-xs", className)}>
       <div className="relative">
         <ProductPhoto src={item.image} zoom={item.zoom} className="aspect-square w-full" />
-        <div className="absolute top-box-xs right-box-xs flex gap-1">
-          <IconLink card href={productSearchUrl(item)} label="Buscar en Google"><ScanSearch className="size-3.5" /></IconLink>
-          {item.url && <IconLink card href={item.url} label="Abrir link"><ExternalLink className="size-3.5" /></IconLink>}
-        </div>
+        {item.url && (
+          <div className="absolute top-box-xs right-box-xs">
+            <IconLink card href={item.url} label="Abrir link"><ExternalLink className="size-3.5" /></IconLink>
+          </div>
+        )}
       </div>
       <div className="flex min-w-0 flex-col gap-box-xs">
         <div className="flex items-center gap-box-xs">
@@ -104,6 +106,11 @@ export function ProductCard({ item, onEdit, onDelete, className }: Handlers & { 
         </div>
         <LinkCategory category={item.category} subcategory={item.subcategories?.[0]} />
       </div>
+      <Button asChild variant="secondary" size="sm" className="mt-auto w-full">
+        <a href={productSearchUrl(item)} target="_blank" rel="noopener noreferrer">
+          <ScanSearch /> {searchLabel}
+        </a>
+      </Button>
     </div>
   )
 }

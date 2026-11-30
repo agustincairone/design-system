@@ -4,6 +4,11 @@ export type Version = { v: string; date: string; items: string[] }
 
 export const VERSIONS: Version[] = [
   {
+    v: "v0.49.0",
+    date: "30/11",
+    items: ["Fichas de producto: \"Buscar producto\" (Google Lens) es un botón de todo el ancho abajo de la ficha, en vez del ícono encima de la foto. Sin editar ni borrar, la ficha queda solo para ver (ej: la wishlist compartida)."],
+  },
+  {
     v: "v0.48.0",
     date: "30/11",
     items: ["Caja para pegar una imagen: el zoom − + también en blanco, como \"Pegar otra\"."],
