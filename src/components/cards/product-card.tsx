@@ -8,7 +8,8 @@ import { LinkCategory, domainOf } from "@/components/cards/link-card"
 // Fichas de un producto (diseño de wishlist, con la forma de las fichas del sistema): fondo `tile`,
 // la foto cuadrada entera (contain) con el zoom que se le dio, el nombre (hasta 2 líneas), editar y borrar,
 // y la categoría con la estrellita ✸ del color de la app.
-// - ProductCard: la ficha de la grilla, con buscar en Google Lens y abrir el link encima de la foto.
+// - ProductCard: la ficha de la grilla (8px de relleno), con buscar en Google Lens y abrir el link encima de la foto,
+//   en gris clarito (`secondary`) porque las fotos de productos suelen tener fondo blanco.
 // - ProductRow: la fila de la lista (foto de 64px), con buscar, abrir, editar y borrar a la derecha del nombre.
 // - ProductPhoto: la foto sola (también va adentro de ImagePasteBox y del resumen antes de guardar).
 
@@ -55,7 +56,7 @@ export function ProductPhoto({ src, zoom = 1, small, bare, className }: { src?: 
 
 function IconLink({ href, label, card, children }: { href: string; label: string; card?: boolean; children: React.ReactNode }) {
   return (
-    <Button asChild variant={card ? "card" : "ghost"} size="icon-sm" className={card ? undefined : "text-muted-foreground"}>
+    <Button asChild variant={card ? "secondary" : "ghost"} size="icon-sm" className={card ? undefined : "text-muted-foreground"}>
       <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
         {children}
       </a>
@@ -88,7 +89,7 @@ const titleOf = (item: ProductItem) => item.title || (item.url ? domainOf(item.u
 
 export function ProductCard({ item, onEdit, onDelete, className }: Handlers & { item: ProductItem; className?: string }) {
   return (
-    <div data-slot="product-card" className={cn("flex min-w-0 flex-col gap-2 rounded-box-s bg-tile p-box-s", className)}>
+    <div data-slot="product-card" className={cn("flex min-w-0 flex-col gap-2 rounded-box-s bg-tile p-box-xs", className)}>
       <div className="relative">
         <ProductPhoto src={item.image} zoom={item.zoom} className="aspect-square w-full" />
         <div className="absolute top-box-xs right-box-xs flex gap-1">

@@ -4,6 +4,15 @@ export type Version = { v: string; date: string; items: string[] }
 
 export const VERSIONS: Version[] = [
   {
+    v: "v0.46.0",
+    date: "30/11",
+    items: [
+      "Fichas de producto con 8px de relleno, y buscar / abrir encima de la foto en gris clarito (las fotos suelen tener fondo blanco).",
+      "Caja para pegar una imagen con los botones en gris clarito; en una hoja, cuadrada y marcando el alto.",
+      "Resumen vertical: ocupa el alto que le deja la hoja y la foto se achica para entrar.",
+    ],
+  },
+  {
     v: "v0.45.0",
     date: "29/11",
     items: [
