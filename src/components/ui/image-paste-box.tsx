@@ -6,8 +6,8 @@ import { ProductPhoto } from "@/components/cards/product-card"
 
 // Caja para pegar una imagen (de wishlist, con el diseño de la imagen de wine): gris un tono más oscuro
 // (`inset`), ocupa todo el lugar que le den (en una hoja, con `fit` en SheetPanels; si es el paso que marca
-// el alto, un `sizer` cuadrado: así la caja queda cuadrada como la foto de la ficha). "Pegar otra" en blanco;
-// − + en gris clarito (`secondary`), porque las fotos de productos suelen tener fondo blanco.
+// el alto, un `sizer` cuadrado: así la caja queda cuadrada como la foto de la ficha). "Pegar otra" y − +
+// en blanco (`card`).
 // - Vacía: ícono, qué hacer y el botón Pegar imagen, todo adentro.
 // - Con imagen: la imagen entera con el zoom, y abajo en una sola línea "Pegar otra" a la izquierda
 //   y − + del zoom a la derecha (de a 5%, entre 50% y 200%).
@@ -55,10 +55,10 @@ export function ImagePasteBox({
             </Button>
             {onZoomChange && (
               <div className="flex items-center gap-box-2xs">
-                <Button type="button" variant="secondary" size="icon-sm" aria-label="Alejar" disabled={zoom <= min} onClick={() => setZoom(zoom - step)}>
+                <Button type="button" variant="card" size="icon-sm" aria-label="Alejar" disabled={zoom <= min} onClick={() => setZoom(zoom - step)}>
                   <Minus />
                 </Button>
-                <Button type="button" variant="secondary" size="icon-sm" aria-label="Acercar" disabled={zoom >= max} onClick={() => setZoom(zoom + step)}>
+                <Button type="button" variant="card" size="icon-sm" aria-label="Acercar" disabled={zoom >= max} onClick={() => setZoom(zoom + step)}>
                   <Plus />
                 </Button>
               </div>
