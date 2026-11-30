@@ -11,6 +11,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { Demo, Section } from "@/guide/layout"
 import { EmptyDemo, MoreSheetsDemo, SheetsDemo } from "@/guide/guide-demos"
 import { SummaryFieldsDemo } from "@/guide/link-demos"
+import { VerticalSummaryDemo } from "@/guide/wishlist-demos"
 
 export function VentanasSection() {
   const [confirmOpen, setConfirmOpen] = React.useState(false)
@@ -30,6 +31,9 @@ export function VentanasSection() {
         </Demo>
         <Demo uses={["ui/bottom-sheet"]} label="Resumen antes de guardar: la imagen y cada dato con su nombre arriba, en dos columnas" className="block">
           <SummaryFieldsDemo />
+        </Demo>
+        <Demo uses={["ui/bottom-sheet"]} label="Resumen vertical (de wishlist): la imagen arriba, grande y de todo el ancho, y los datos abajo. Para cuando la foto es lo importante" className="block">
+          <VerticalSummaryDemo />
         </Demo>
         <Demo uses={["ui/bottom-sheet"]} label="Pasos adentro de una caja de la página: el mismo encabezado de las hojas con pasos" className="block">
           <div className="max-w-md rounded-box-l bg-card p-box-m">

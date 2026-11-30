@@ -4,6 +4,15 @@ export type Version = { v: string; date: string; items: string[] }
 
 export const VERSIONS: Version[] = [
   {
+    v: "v0.45.0",
+    date: "29/11",
+    items: [
+      "wishlist pasa al sistema, con su rosa (pink-500).",
+      "Piezas de wishlist: fichas de un producto (foto cuadrada entera con zoom, buscar en Google Lens y abrir el link) y caja para pegar una imagen, con Pegar otra y el zoom − + en una línea.",
+      "Resumen antes de guardar, vertical: la imagen arriba de todo el ancho y los datos abajo.",
+    ],
+  },
+  {
     v: "v0.44.0",
     date: "27/11",
     items: [

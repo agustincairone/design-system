@@ -509,6 +509,42 @@
       }
     },
     {
+      "name": "brand-wishlist",
+      "type": "registry:theme",
+      "title": "Color de wishlist",
+      "description": "Rosa de wishlist (pink-500, un tono más oscuro al apretar y uno más claro al pasar el mouse).",
+      "cssVars": {
+        "light": {
+          "brand": "oklch(65.6% 0.241 354.308)",
+          "brand-foreground": "oklch(100% 0 0)",
+          "brand-text": "oklch(65.6% 0.241 354.308)",
+          "primary": "oklch(65.6% 0.241 354.308)",
+          "primary-foreground": "oklch(100% 0 0)",
+          "ring": "oklch(65.6% 0.241 354.308)",
+          "chart-1": "oklch(65.6% 0.241 354.308)",
+          "sidebar-primary": "oklch(65.6% 0.241 354.308)",
+          "sidebar-primary-foreground": "oklch(100% 0 0)",
+          "sidebar-ring": "oklch(65.6% 0.241 354.308)",
+          "brand-strong": "oklch(59.2% 0.249 0.584)",
+          "brand-hover": "oklch(71.8% 0.202 349.761)"
+        },
+        "dark": {
+          "brand": "oklch(65.6% 0.241 354.308)",
+          "brand-foreground": "oklch(100% 0 0)",
+          "brand-text": "oklch(65.6% 0.241 354.308)",
+          "primary": "oklch(65.6% 0.241 354.308)",
+          "primary-foreground": "oklch(100% 0 0)",
+          "ring": "oklch(65.6% 0.241 354.308)",
+          "chart-1": "oklch(65.6% 0.241 354.308)",
+          "sidebar-primary": "oklch(65.6% 0.241 354.308)",
+          "sidebar-primary-foreground": "oklch(100% 0 0)",
+          "sidebar-ring": "oklch(65.6% 0.241 354.308)",
+          "brand-strong": "oklch(59.2% 0.249 0.584)",
+          "brand-hover": "oklch(71.8% 0.202 349.761)"
+        }
+      }
+    },
+    {
       "name": "toaster",
       "type": "registry:ui",
       "title": "Notificaciones",
@@ -1218,6 +1254,27 @@
       ]
     },
     {
+      "name": "product-card",
+      "type": "registry:component",
+      "title": "product-card",
+      "description": "Fichas de un producto (wishlist): foto cuadrada entera con zoom, nombre, buscar en Google Lens, abrir, editar, borrar y la categoría con estrellita. También la foto sola.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@ds/button",
+        "@ds/link-card"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/cards/product-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/product-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "progress",
       "type": "registry:ui",
       "title": "progress",
@@ -1288,6 +1345,27 @@
       ],
       "dependencies": [
         "lucide-react"
+      ]
+    },
+    {
+      "name": "image-paste-box",
+      "type": "registry:component",
+      "title": "image-paste-box",
+      "description": "Caja para pegar una imagen (wishlist): gris un tono más oscuro, vacía con el botón Pegar adentro; con imagen, Pegar otra y el zoom − + en una línea abajo.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@ds/button",
+        "@ds/product-card"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/image-paste-box.tsx",
+          "type": "registry:component",
+          "target": "components/ui/image-paste-box.tsx"
+        }
       ]
     },
     {

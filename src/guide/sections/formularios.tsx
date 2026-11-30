@@ -11,6 +11,7 @@ import { Demo, Section } from "@/guide/layout"
 import { SavedValuesDemo, SearchDemo, SuggestDemo } from "@/guide/guide-demos"
 import { LineInputDemo } from "@/guide/link-demos"
 import { DropZoneDemo } from "@/guide/gesture-demos"
+import { ImagePasteBoxDemo } from "@/guide/wishlist-demos"
 
 export function FormulariosSection() {
   const [volume, setVolume] = React.useState([70])
@@ -69,6 +70,9 @@ export function FormulariosSection() {
         </Demo>
         <Demo uses={["ui/drop-zone", "ui/file-preview"]} label="Caja para subir un archivo (de gesture): blanca, con línea punteada gris, el botón del color de la app y “o soltalo acá”; se toca toda la caja o se suelta el archivo encima. Al lado, la vista previa: sin archivo, el estado vacío; con archivo, el nombre, la primera página, los datos y Cancelar / Presentar">
           <DropZoneDemo />
+        </Demo>
+        <Demo uses={["ui/image-paste-box"]} label="Caja para pegar una imagen (de wishlist): gris un tono más oscuro, ocupa todo el lugar. Vacía, el botón Pegar va adentro; con imagen, abajo en una línea “Pegar otra” y el zoom − + de a 5%" className="block">
+          <ImagePasteBoxDemo />
         </Demo>
         <Demo uses={["ui/line-input"]} label="Campo de línea: el otro campo de texto. Sin caja, una línea abajo y el nombre abajo en gris. Para los pasos de una hoja que piden un solo dato; crece con el texto y cuenta las letras" className="block">
           <LineInputDemo />

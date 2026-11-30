@@ -1,7 +1,7 @@
 // Acentos de cada app, sólo para previsualizarlos en esta guía.
 // La fuente de verdad para las apps es registry.json (items brand-*).
 
-export type BrandId = "neutral" | "loop" | "pay-tracker" | "outfit-tracker" | "wine-tracker" | "bookmarks" | "no-coke-tracker" | "gesture"
+export type BrandId = "neutral" | "loop" | "pay-tracker" | "outfit-tracker" | "wine-tracker" | "bookmarks" | "no-coke-tracker" | "gesture" | "wishlist"
 
 type Vars = { brand: string; fg: string; text: string; strong: string; hover: string }
 
@@ -44,6 +44,10 @@ export const BRANDS: Record<BrandId, { name: string; light: Vars; dark: Vars }> 
     name: "gesture (teal-500)",
     light: { brand: "oklch(70.4% 0.14 182.503)", fg: "oklch(100% 0 0)", text: "oklch(70.4% 0.14 182.503)", strong: "oklch(60% 0.118 184.704)", hover: "oklch(77.7% 0.152 181.912)" },
     dark: { brand: "oklch(70.4% 0.14 182.503)", fg: "oklch(100% 0 0)", text: "oklch(70.4% 0.14 182.503)", strong: "oklch(60% 0.118 184.704)", hover: "oklch(77.7% 0.152 181.912)" },
+  },  wishlist: {
+    name: "wishlist (pink-500)",
+    light: { brand: "oklch(65.6% 0.241 354.308)", fg: "oklch(100% 0 0)", text: "oklch(65.6% 0.241 354.308)", strong: "oklch(59.2% 0.249 0.584)", hover: "oklch(71.8% 0.202 349.761)" },
+    dark: { brand: "oklch(65.6% 0.241 354.308)", fg: "oklch(100% 0 0)", text: "oklch(65.6% 0.241 354.308)", strong: "oklch(59.2% 0.249 0.584)", hover: "oklch(71.8% 0.202 349.761)" },
   },
 }
 

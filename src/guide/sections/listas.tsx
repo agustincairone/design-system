@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { Demo, Section } from "@/guide/layout"
 import { ItemCardsDemo, ScoresDemo, TallCardsDemo } from "@/guide/guide-demos"
 import { EditableListDemo, EditListSheetDemo, LinkCardsDemo } from "@/guide/link-demos"
+import { ProductCardsDemo } from "@/guide/wishlist-demos"
 import { StatCardsDemo } from "@/guide/no-coke-demos"
 import { IconListDemo } from "@/guide/gesture-demos"
 
@@ -94,6 +95,9 @@ export function ListasSection() {
         </Demo>
         <Demo uses={["cards/link-card"]} label="Fichas de un link: grilla de 2 con la imagen apaisada y el botón para abrir, y fila de la lista. Ícono del sitio, editar y borrar, y la categoría con la estrellita del color de la app" className="block">
           <LinkCardsDemo />
+        </Demo>
+        <Demo uses={["cards/product-card"]} label="Fichas de un producto (de wishlist): la foto cuadrada entera, con el zoom que se le dio, y encima buscar en Google Lens y abrir el link. Nombre de hasta 2 líneas, editar y borrar, y la categoría con la estrellita. Y la fila de la lista" className="block">
+          <ProductCardsDemo />
         </Demo>
         <Demo uses={["ui/icon-list"]} label="Lista con ícono (de gesture): el ícono del color de la app, o un emoji, a la izquierda y el texto a la derecha. Con título, el texto va abajo en gris">
           <IconListDemo />

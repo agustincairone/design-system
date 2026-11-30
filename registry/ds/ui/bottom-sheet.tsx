@@ -122,7 +122,9 @@ function SummaryFieldItem({ field }: { field: SummaryField }) {
   )
 }
 
-function SheetSummary({ title, lines, fields = [], image }: { title?: React.ReactNode; lines?: React.ReactNode[]; fields?: SummaryField[]; image?: React.ReactNode }) {
+// `vertical` (de wishlist): la imagen arriba, grande y de todo el ancho, y los datos abajo. Para el resumen
+// antes de guardar algo donde la foto es lo importante (ej: un producto).
+function SheetSummary({ title, lines, fields = [], image, vertical }: { title?: React.ReactNode; lines?: React.ReactNode[]; fields?: SummaryField[]; image?: React.ReactNode; vertical?: boolean }) {
   const content = (
     <>
       {title && <p className="text-sm font-medium">{title}</p>}
@@ -136,7 +138,12 @@ function SheetSummary({ title, lines, fields = [], image }: { title?: React.Reac
   )
   return (
     <div data-slot="sheet-summary" className="rounded-box-s bg-inset p-box-s">
-      {image ? (
+      {image && vertical ? (
+        <div className="flex flex-col gap-box-s">
+          {typeof image === "string" ? <img src={image} alt="" className="aspect-square w-full rounded-sm bg-raised object-contain" /> : image}
+          <div className="flex min-w-0 flex-col gap-box-2xs">{content}</div>
+        </div>
+      ) : image ? (
         <div className="flex items-start gap-box-s">
           <div className="w-24 shrink-0">
             {typeof image === "string" ? <img src={image} alt="" className="aspect-video w-full rounded-sm bg-raised object-cover" /> : image}

@@ -61,6 +61,12 @@ export const APPS: AppInfo[] = [
     name: "gesture",
     brand: "gesture",
     pending: [],
+  },  {
+    id: "wishlist",
+    name: "wishlist",
+    brand: "wishlist",
+    url: "https://wishlist-jade-zeta.vercel.app",
+    pending: [],
   },
 ]
 
@@ -82,6 +88,7 @@ export const PIECES: Record<string, string> = {
   "audio/xy-pad": "Pad XY",
   "cards/item-card": "Fichas con foto",
   "cards/link-card": "Fichas de link",
+  "cards/product-card": "Fichas de producto",
   "cards/stat-card": "Fichas de un dato",
   "controls/bottom-nav": "Barra de abajo",
   "controls/carousel": "Carrusel",
@@ -117,6 +124,7 @@ export const PIECES: Record<string, string> = {
   "ui/floating-button": "Botón flotante",
   "ui/file-preview": "Vista previa de un archivo",
   "ui/hero-number": "Número grande",
+  "ui/image-paste-box": "Caja para pegar una imagen",
   "ui/icon-list": "Lista con ícono",
   "ui/input": "Campo de texto",
   "ui/label": "Texto de la casilla",
