@@ -4,6 +4,15 @@ export type Version = { v: string; date: string; items: string[] }
 
 export const VERSIONS: Version[] = [
   {
+    v: "v0.54.0",
+    date: "30/11",
+    items: [
+      "Botón `raised`: lo que va encima de una caja gris (blanco en claro, stone-700 en oscuro), sin sombra ni borde.",
+      "Fotos de producto sobre el primer gris (`inset`): si la foto no tiene fondo, se ve ese gris. Fichas en `card` (blanco en claro).",
+      "Caja para pegar una imagen siempre gris, con los botones `raised`. Nuevo PhotoStepper: − valor + para encima de una foto.",
+    ],
+  },
+  {
     v: "v0.53.0",
     date: "30/11",
     items: ["Caja para pegar una imagen: \"Pegar otra\" y − + siempre blancos con borde finito, también en modo oscuro."],

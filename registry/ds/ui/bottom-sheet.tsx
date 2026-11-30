@@ -124,8 +124,8 @@ function SummaryFieldItem({ field }: { field: SummaryField }) {
 
 // `vertical` (de wishlist): la imagen arriba, lo más grande que entre, y los datos abajo. Ocupa todo el alto
 // que le deja la hoja (que lo marca otro paso) y la foto se achica para entrar. Para el resumen antes de
-// guardar algo donde la foto es lo importante (ej: un producto). La foto llena todo el ancho con fondo blanco
-// (`size-full`, contain): así no quedan huecos a los costados aunque sea cuadrada.
+// guardar algo donde la foto es lo importante (ej: un producto). La foto llena todo el ancho (`size-full`,
+// contain) sobre el gris de la caja: así no quedan huecos a los costados aunque sea cuadrada.
 function SheetSummary({ title, lines, fields = [], image, vertical }: { title?: React.ReactNode; lines?: React.ReactNode[]; fields?: SummaryField[]; image?: React.ReactNode; vertical?: boolean }) {
   const content = (
     <>
@@ -143,7 +143,7 @@ function SheetSummary({ title, lines, fields = [], image, vertical }: { title?: 
       {image && vertical ? (
         <div className="flex min-h-0 flex-1 flex-col gap-box-s">
           <div className="relative flex min-h-0 flex-1">
-            {typeof image === "string" ? <img src={image} alt="" className="size-full rounded-sm bg-white object-contain" /> : image}
+            {typeof image === "string" ? <img src={image} alt="" className="size-full rounded-sm object-contain" /> : image}
           </div>
           <div className="flex min-w-0 flex-col gap-box-2xs">{content}</div>
         </div>
