@@ -1358,7 +1358,8 @@
       "registryDependencies": [
         "utils",
         "@ds/button",
-        "@ds/product-card"
+        "@ds/product-card",
+        "@ds/stepper"
       ],
       "files": [
         {
@@ -1398,6 +1399,63 @@
           "path": "registry/ds/ui/icon-list.tsx",
           "type": "registry:component",
           "target": "components/ui/icon-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "share-link-card",
+      "type": "registry:component",
+      "title": "share-link-card",
+      "description": "Compartir con un link público de solo lectura (wishlist): crear el link, copiar, compartir, ver cómo la ven y dejar de compartir.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@ds/button"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/cards/share-link-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/share-link-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "profile-card",
+      "type": "registry:component",
+      "title": "profile-card",
+      "description": "Perfil: quién sos, filas de la app (ej: Tema) y Cerrar sesión.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/cards/profile-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/profile-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "login-screen",
+      "type": "registry:component",
+      "title": "login-screen",
+      "description": "Inicio de sesión: caja centrada con el emoji de la app, nombre, qué hace y Continuar con Google.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@ds/button"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/login-screen.tsx",
+          "type": "registry:component",
+          "target": "components/ui/login-screen.tsx"
         }
       ]
     }

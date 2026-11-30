@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "profile-card",
+  "title": "profile-card",
+  "description": "Perfil: quién sos, filas de la app (ej: Tema) y Cerrar sesión.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ds/cards/profile-card.tsx",
+      "content": "import * as React from \"react\"\nimport { LogOut, User } from \"lucide-react\"\n\n// Perfil de las apps: arriba quién sos (ícono, nombre y mail), después las filas que la app quiera\n// (ProfileRow, ej: Tema con el ThemeToggle) y al final \"Cerrar sesión\". Una caja blanca con divisores.\nexport function ProfileCard({\n  name,\n  email,\n  onLogout,\n  logoutLabel = \"Cerrar sesión\",\n  children,\n}: {\n  name?: string | null\n  email?: string | null\n  onLogout: () => void\n  logoutLabel?: string\n  children?: React.ReactNode\n}) {\n  return (\n    <div data-slot=\"profile-card\" className=\"overflow-hidden rounded-box-l bg-card\">\n      <div className=\"flex items-center gap-box-s border-b border-border p-box-m\">\n        <div className=\"flex size-10 shrink-0 items-center justify-center rounded-full bg-inset\"><User className=\"size-5\" /></div>\n        <div className=\"min-w-0\">\n          <p className=\"truncate text-sm font-medium\">{name || \"Usuario\"}</p>\n          {email && <p className=\"truncate text-xs text-muted-foreground\">{email}</p>}\n        </div>\n      </div>\n      {children}\n      <button type=\"button\" onClick={onLogout} className=\"flex w-full items-center gap-box-xs p-box-m text-left text-sm font-medium hover:bg-card-hover\">\n        <LogOut className=\"size-4\" /> {logoutLabel}\n      </button>\n    </div>\n  )\n}\n\n/** Una fila del perfil: el nombre a la izquierda y el control a la derecha (ej: Tema + ThemeToggle) */\nexport function ProfileRow({ label, children }: { label: string; children?: React.ReactNode }) {\n  return (\n    <div data-slot=\"profile-row\" className=\"flex items-center justify-between gap-box-s border-b border-border p-box-m\">\n      <span className=\"text-sm font-medium\">{label}</span>\n      {children}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/cards/profile-card.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

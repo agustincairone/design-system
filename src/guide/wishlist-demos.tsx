@@ -4,6 +4,12 @@ import * as React from "react"
 import { ProductCard, ProductPhoto, ProductRow, type ProductItem } from "@/components/cards/product-card"
 import { ImagePasteBox } from "@/components/ui/image-paste-box"
 import { SheetSummary } from "@/components/ui/bottom-sheet"
+import { ShareLinkCard } from "@/components/cards/share-link-card"
+import { ProfileCard, ProfileRow } from "@/components/cards/profile-card"
+import { LoginScreen } from "@/components/ui/login-screen"
+import { Stepper } from "@/components/controls/stepper"
+import { Button } from "@/components/ui/button"
+import { X } from "lucide-react"
 
 // Foto de ejemplo (en la app, cada producto tiene la que pegaste)
 const photo = (fill: string) =>
@@ -55,6 +61,49 @@ export function VerticalSummaryDemo() {
           { label: "Subcategoría", value: "Audio" },
         ]}
       />
+    </div>
+  )
+}
+
+export function ShareLinkDemo() {
+  const [shared, setShared] = React.useState(true)
+  return (
+    <div className="grid w-full max-w-md gap-box-m">
+      <ShareLinkCard shared={shared} url="https://wishlist-jade-zeta.vercel.app/w/abc123" onCreate={() => setShared(true)}
+        onCopy={() => {}} onShare={() => {}} onStop={() => setShared(false)}
+        emptyTitle="Compartí tu wishlist" sharedTitle="Tu wishlist está compartida" />
+    </div>
+  )
+}
+
+export function ProfileDemo() {
+  return (
+    <div className="w-full max-w-md">
+      <ProfileCard name="Agustín" email="nombre@mail.com" onLogout={() => {}}>
+        <ProfileRow label="Tema"><span className="text-sm text-muted-foreground">Claro</span></ProfileRow>
+      </ProfileCard>
+    </div>
+  )
+}
+
+export function LoginDemo() {
+  return (
+    <div className="w-full max-w-md overflow-hidden rounded-box-l [&>[data-slot=login-screen]]:min-h-0 [&>[data-slot=login-screen]]:py-box-l">
+      <LoginScreen icon={<span className="text-5xl leading-none">🎁</span>} name="Wishlist" description="Guardá los productos que querés" onLogin={() => {}} />
+    </div>
+  )
+}
+
+/** El Stepper sobre una foto (variante photo): el zoom (sin valor) y "sacar fondo" (con % y cancelar) */
+export function PhotoStepperDemo() {
+  const [zoom, setZoom] = React.useState(1)
+  const [cut, setCut] = React.useState(50)
+  return (
+    <div className="flex w-full max-w-sm items-center justify-between rounded-box-s bg-inset p-box-xs">
+      <Stepper variant="photo" showValue={false} value={zoom} min={0.5} max={2} step={0.05} onChange={setZoom} label="Zoom" />
+      <Stepper variant="photo" value={cut} min={0} max={100} step={10} format={(v) => `${v}%`} onChange={setCut} label="Cuánto borra">
+        <Button type="button" variant="raised" size="icon-sm" aria-label="Cancelar"><X /></Button>
+      </Stepper>
     </div>
   )
 }

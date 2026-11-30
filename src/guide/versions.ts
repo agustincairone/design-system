@@ -4,12 +4,20 @@ export type Version = { v: string; date: string; items: string[] }
 
 export const VERSIONS: Version[] = [
   {
+    v: "v0.55.0",
+    date: "30/11",
+    items: [
+      "Stepper: variante `photo` para ir encima de una foto (28px, botones `raised` separados, valor opcional y un botón al final). Reemplaza al PhotoStepper; la caja para pegar la usa para el zoom.",
+      "Nuevas piezas: ShareLinkCard (compartir con un link de solo lectura), ProfileCard + ProfileRow (perfil) y LoginScreen + GoogleIcon (inicio de sesión).",
+    ],
+  },
+  {
     v: "v0.54.0",
     date: "30/11",
     items: [
       "Botón `raised`: lo que va encima de una caja gris (blanco en claro, stone-700 en oscuro), sin sombra ni borde.",
       "Fotos de producto sobre el primer gris (`inset`): si la foto no tiene fondo, se ve ese gris. Fichas en `card` (blanco en claro).",
-      "Caja para pegar una imagen siempre gris, con los botones `raised`. Nuevo PhotoStepper: − valor + para encima de una foto.",
+      "Caja para pegar una imagen siempre gris, con los botones `raised`. Botones `raised` encima de la foto.",
     ],
   },
   {

@@ -6,6 +6,7 @@ import { SplitSlider } from "@/components/controls/split-slider"
 import { Stepper } from "@/components/controls/stepper"
 import { ControlCard, Demo, Section } from "@/guide/layout"
 import { CarouselDemo, SwipeButtonDemo } from "@/guide/no-coke-demos"
+import { PhotoStepperDemo } from "@/guide/wishlist-demos"
 import { ScaleSliderDemo, StarRatingDemo } from "@/guide/guide-demos"
 
 function ControlsDemo() {
@@ -33,6 +34,9 @@ function ControlsDemo() {
         <div className="flex flex-col items-center gap-5">
           <Stepper label="Cantidad" value={count} min={0} max={16} onChange={setCount} />
         </div>
+      </ControlCard>
+      <ControlCard uses={["controls/stepper"]} name="Stepper sobre una foto" use="Variante photo (de wishlist): botones de 28px del gris que va encima de la caja, sin sombra. Sin valor (zoom) o con valor (10%, 20%...) y un botón al final.">
+        <PhotoStepperDemo />
       </ControlCard>
       <ControlCard uses={["controls/number-slider"]} name="Número + slider" use="Podés escribir el número exacto o arrastrar.">
         <div className="grid w-full max-w-sm gap-3">

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "share-link-card",
+  "title": "share-link-card",
+  "description": "Compartir con un link público de solo lectura (wishlist): crear el link, copiar, compartir, ver cómo la ven y dejar de compartir.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@ds/button"
+  ],
+  "files": [
+    {
+      "path": "registry/ds/cards/share-link-card.tsx",
+      "content": "import { Copy, ExternalLink, Link2, Share2 } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\n\n// Compartir algo con un link público de solo lectura (de wishlist: \"Compartir mi wishlist\").\n// - Sin compartir: ícono, qué es y el botón para crear el link.\n// - Compartido: qué puede hacer quien lo recibe, el link en una caja gris (`inset`), Copiar y Compartir\n//   (el menú de compartir del celu), y abajo \"Ver cómo la ven\" y \"Dejar de compartir\" (en rojo).\n// La app guarda si está compartido y arma el link; la tarjeta solo muestra.\nexport function ShareLinkCard({\n  shared,\n  url,\n  onCreate,\n  onCopy,\n  onShare,\n  onStop,\n  emptyTitle = \"Compartí tu lista\",\n  emptyText = \"Creá un link para que otros la vean. Solo van a poder mirar.\",\n  createLabel = \"Crear link público\",\n  sharedTitle = \"Tu lista está compartida\",\n  sharedText = \"Cualquiera con este link puede verla. No puede editar ni borrar nada.\",\n  viewLabel = \"Ver cómo la ven\",\n  stopLabel = \"Dejar de compartir\",\n}: {\n  shared: boolean\n  url: string\n  onCreate: () => void\n  onCopy: () => void\n  onShare: () => void\n  onStop: () => void\n  emptyTitle?: string\n  emptyText?: string\n  createLabel?: string\n  sharedTitle?: string\n  sharedText?: string\n  viewLabel?: string\n  stopLabel?: string\n}) {\n  if (!shared) {\n    return (\n      <div data-slot=\"share-link-card\" className=\"flex flex-col items-center gap-box-m rounded-box-l bg-card p-box-l text-center\">\n        <Share2 aria-hidden className=\"size-8 text-primary\" />\n        <div className=\"flex flex-col gap-box-2xs\">\n          <p className=\"text-sm font-medium\">{emptyTitle}</p>\n          <p className=\"text-sm text-muted-foreground\">{emptyText}</p>\n        </div>\n        <Button className=\"w-full\" onClick={onCreate}><Link2 /> {createLabel}</Button>\n      </div>\n    )\n  }\n  return (\n    <div data-slot=\"share-link-card\" className=\"flex flex-col gap-box-m rounded-box-l bg-card p-box-m\">\n      <div className=\"flex flex-col gap-box-2xs\">\n        <p className=\"text-sm font-medium\">{sharedTitle}</p>\n        <p className=\"text-sm text-muted-foreground\">{sharedText}</p>\n      </div>\n      <div className=\"flex items-center gap-box-xs rounded-box-s bg-inset p-box-s\">\n        <Link2 aria-hidden className=\"size-4 shrink-0 text-muted-foreground\" />\n        <span className=\"min-w-0 flex-1 truncate text-sm\">{url.replace(/^https?:\\/\\//, \"\")}</span>\n      </div>\n      <div className=\"flex gap-box-xs *:flex-1\">\n        <Button variant=\"secondary\" onClick={onCopy}><Copy /> Copiar</Button>\n        <Button onClick={onShare}><Share2 /> Compartir</Button>\n      </div>\n      <div className=\"flex items-center justify-between\">\n        <Button variant=\"link\" asChild><a href={url} target=\"_blank\" rel=\"noopener noreferrer\"><ExternalLink /> {viewLabel}</a></Button>\n        <Button variant=\"destructive-link\" onClick={onStop}>{stopLabel}</Button>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/cards/share-link-card.tsx"
+    }
+  ],
+  "type": "registry:component"
+}
