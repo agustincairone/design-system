@@ -48,7 +48,7 @@ export function VerticalSummaryDemo() {
     <div className="flex h-96 w-full max-w-xs flex-col">
       <SheetSummary
         vertical
-        image={<ProductPhoto src={SAMPLE[0].image} zoom={SAMPLE[0].zoom} className="aspect-square h-full max-w-full" />}
+        image={<ProductPhoto src={SAMPLE[0].image} zoom={SAMPLE[0].zoom} className="size-full" />}
         fields={[
           { label: "Nombre", value: SAMPLE[0].title, wide: true },
           { label: "Categoría", value: "Tecnología" },
