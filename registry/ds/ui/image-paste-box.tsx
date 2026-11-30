@@ -1,3 +1,4 @@
+import * as React from "react"
 import { ClipboardPaste, Minus, Plus } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -18,6 +19,7 @@ export function ImagePasteBox({
   onZoomChange,
   onPaste,
   message,
+  actions,
   min = 0.5,
   max = 2,
   step = 0.05,
@@ -33,6 +35,8 @@ export function ImagePasteBox({
   onPaste: () => void
   /** aviso chico (ej: "No hay ninguna imagen copiada") */
   message?: string
+  /** Botones extra arriba de la foto, solo con imagen (ej: "Sacar fondo" en wishlist). Van a la derecha. */
+  actions?: React.ReactNode
   min?: number
   max?: number
   step?: number
@@ -48,7 +52,12 @@ export function ImagePasteBox({
       {src ? (
         <>
           <ProductPhoto src={src} zoom={zoom} bare className="absolute inset-0" />
-          {message && <span className="absolute inset-x-box-s top-box-s text-center text-xs text-stone-500">{message}</span>}
+          {(actions || message) && (
+            <div className="absolute inset-x-box-xs top-box-xs flex flex-col items-end gap-box-2xs">
+              {actions}
+              {message && <span className="w-full text-center text-xs text-stone-500">{message}</span>}
+            </div>
+          )}
           <div className="absolute inset-x-box-xs bottom-box-xs flex items-center justify-between gap-box-xs">
             <Button type="button" variant="card" size="sm" onClick={onPaste}>
               <ClipboardPaste /> {pasteAgainLabel}
