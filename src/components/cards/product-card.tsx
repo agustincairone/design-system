@@ -33,12 +33,13 @@ export function productSearchUrl(item: ProductItem) {
   return `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(item.title || item.url || "")}`
 }
 
-/** La foto entera (contain) con zoom. `bare`: sin fondo ni bordes propios, para ir adentro de otra caja */
+/** La foto entera (contain) con zoom, sobre blanco en los dos modos (las fotos de productos suelen tener fondo blanco;
+ * sin foto, el lugar vacío va en gris). `bare`: sin fondo ni bordes propios, para ir adentro de otra caja */
 export function ProductPhoto({ src, zoom = 1, small, bare, className }: { src?: string | null; zoom?: number; small?: boolean; bare?: boolean; className?: string }) {
   const [failed, setFailed] = React.useState(false)
   React.useEffect(() => setFailed(false), [src])
   return (
-    <div className={cn(!bare && "relative rounded-sm bg-raised", "flex items-center justify-center overflow-hidden", className)}>
+    <div className={cn(!bare && "relative rounded-sm", !bare && (src && !failed ? "bg-white" : "bg-raised"), "flex items-center justify-center overflow-hidden", className)}>
       {src && !failed ? (
         <img
           src={src}

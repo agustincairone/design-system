@@ -143,7 +143,7 @@ function SheetSummary({ title, lines, fields = [], image, vertical }: { title?: 
       {image && vertical ? (
         <div className="flex min-h-0 flex-1 flex-col gap-box-s">
           <div className="relative flex min-h-0 flex-1">
-            {typeof image === "string" ? <img src={image} alt="" className="size-full rounded-sm bg-raised object-contain" /> : image}
+            {typeof image === "string" ? <img src={image} alt="" className="size-full rounded-sm bg-white object-contain" /> : image}
           </div>
           <div className="flex min-w-0 flex-col gap-box-2xs">{content}</div>
         </div>

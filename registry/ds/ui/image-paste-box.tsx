@@ -44,11 +44,11 @@ export function ImagePasteBox({
 }) {
   const setZoom = (z: number) => onZoomChange?.(Math.min(max, Math.max(min, Math.round(z * 100) / 100)))
   return (
-    <div data-slot="image-paste-box" className={cn("relative min-h-0 w-full flex-1 overflow-hidden rounded-box-s bg-inset", className)}>
+    <div data-slot="image-paste-box" className={cn("relative min-h-0 w-full flex-1 overflow-hidden rounded-box-s", src ? "bg-white" : "bg-inset", className)}>
       {src ? (
         <>
           <ProductPhoto src={src} zoom={zoom} bare className="absolute inset-0" />
-          {message && <span className="absolute inset-x-box-s top-box-s text-center text-xs text-muted-foreground">{message}</span>}
+          {message && <span className="absolute inset-x-box-s top-box-s text-center text-xs text-stone-500">{message}</span>}
           <div className="absolute inset-x-box-xs bottom-box-xs flex items-center justify-between gap-box-xs">
             <Button type="button" variant="card" size="sm" onClick={onPaste}>
               <ClipboardPaste /> {pasteAgainLabel}
