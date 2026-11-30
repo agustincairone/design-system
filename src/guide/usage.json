@@ -166,7 +166,7 @@
       ]
     },
     "wishlist": {
-      "version": "v0.51.0",
+      "version": "v0.52.0",
       "pieces": [
         "cards/link-card",
         "cards/product-card",
@@ -186,6 +186,7 @@
         "ui/image-paste-box",
         "ui/line-input",
         "ui/search-input",
+        "ui/slider",
         "ui/sonner",
         "ui/splash"
       ]

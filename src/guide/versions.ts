@@ -4,6 +4,11 @@ export type Version = { v: string; date: string; items: string[] }
 
 export const VERSIONS: Version[] = [
   {
+    v: "v0.53.0",
+    date: "30/11",
+    items: ["Caja para pegar una imagen: \"Pegar otra\" y − + siempre blancos con borde finito, también en modo oscuro."],
+  },
+  {
     v: "v0.52.0",
     date: "30/11",
     items: ["Caja para pegar una imagen: `actions`, botones extra arriba de la foto (ej: \"Sacar fondo\" en wishlist)."],

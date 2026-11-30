@@ -59,15 +59,15 @@ export function ImagePasteBox({
             </div>
           )}
           <div className="absolute inset-x-box-xs bottom-box-xs flex items-center justify-between gap-box-xs">
-            <Button type="button" variant="card" size="sm" onClick={onPaste}>
+            <Button type="button" variant="card" className="bg-white text-stone-900 shadow-sm ring-1 ring-stone-900/10" size="sm" onClick={onPaste}>
               <ClipboardPaste /> {pasteAgainLabel}
             </Button>
             {onZoomChange && (
               <div className="flex items-center gap-box-2xs">
-                <Button type="button" variant="card" size="icon-sm" aria-label="Alejar" disabled={zoom <= min} onClick={() => setZoom(zoom - step)}>
+                <Button type="button" variant="card" className="bg-white text-stone-900 shadow-sm ring-1 ring-stone-900/10" size="icon-sm" aria-label="Alejar" disabled={zoom <= min} onClick={() => setZoom(zoom - step)}>
                   <Minus />
                 </Button>
-                <Button type="button" variant="card" size="icon-sm" aria-label="Acercar" disabled={zoom >= max} onClick={() => setZoom(zoom + step)}>
+                <Button type="button" variant="card" className="bg-white text-stone-900 shadow-sm ring-1 ring-stone-900/10" size="icon-sm" aria-label="Acercar" disabled={zoom >= max} onClick={() => setZoom(zoom + step)}>
                   <Plus />
                 </Button>
               </div>
