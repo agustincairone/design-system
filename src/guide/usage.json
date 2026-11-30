@@ -1,8 +1,9 @@
 {
   "apps": {
     "pay": {
-      "version": "v0.44.0",
+      "version": "v0.56.0",
       "pieces": [
+        "cards/profile-card",
         "controls/bottom-nav",
         "controls/editable-list",
         "controls/expand-row",
@@ -21,6 +22,7 @@
         "ui/floating-button",
         "ui/input",
         "ui/label",
+        "ui/login-screen",
         "ui/roll-number",
         "ui/select",
         "ui/sonner",
@@ -28,9 +30,10 @@
       ]
     },
     "outfit": {
-      "version": "v0.44.0",
+      "version": "v0.56.0",
       "pieces": [
         "cards/item-card",
+        "cards/profile-card",
         "controls/bottom-nav",
         "controls/color-swatches",
         "controls/date-strip",
@@ -46,14 +49,16 @@
         "ui/field-label",
         "ui/float-accordion",
         "ui/input",
+        "ui/login-screen",
         "ui/sonner",
         "ui/splash"
       ]
     },
     "wine": {
-      "version": "v0.44.0",
+      "version": "v0.56.0",
       "pieces": [
         "cards/item-card",
+        "cards/profile-card",
         "controls/bottom-nav",
         "controls/scale-slider",
         "controls/segmented",
@@ -67,6 +72,7 @@
         "ui/empty-state",
         "ui/field-label",
         "ui/input",
+        "ui/login-screen",
         "ui/search-input",
         "ui/select",
         "ui/sonner",
@@ -103,9 +109,10 @@
       ]
     },
     "bookmarks": {
-      "version": "v0.44.0",
+      "version": "v0.56.0",
       "pieces": [
         "cards/link-card",
+        "cards/profile-card",
         "controls/bottom-nav",
         "controls/editable-list",
         "controls/segmented",
@@ -120,14 +127,16 @@
         "ui/field-label",
         "ui/floating-button",
         "ui/line-input",
+        "ui/login-screen",
         "ui/search-input",
         "ui/sonner",
         "ui/splash"
       ]
     },
     "no-coke": {
-      "version": "v0.44.0",
+      "version": "v0.56.0",
       "pieces": [
+        "cards/profile-card",
         "cards/stat-card",
         "controls/bottom-nav",
         "controls/carousel",
@@ -143,6 +152,7 @@
         "ui/field-label",
         "ui/hero-number",
         "ui/input",
+        "ui/login-screen",
         "ui/progress",
         "ui/sonner",
         "ui/splash"
@@ -166,13 +176,16 @@
       ]
     },
     "wishlist": {
-      "version": "v0.53.0",
+      "version": "v0.55.0",
       "pieces": [
         "cards/link-card",
         "cards/product-card",
+        "cards/profile-card",
+        "cards/share-link-card",
         "controls/bottom-nav",
         "controls/editable-list",
         "controls/segmented",
+        "controls/stepper",
         "theme-provider",
         "theme-toggle",
         "ui/ai-button",
@@ -185,8 +198,8 @@
         "ui/floating-button",
         "ui/image-paste-box",
         "ui/line-input",
+        "ui/login-screen",
         "ui/search-input",
-        "ui/slider",
         "ui/sonner",
         "ui/splash"
       ]
@@ -208,6 +221,8 @@
     "cards/item-card",
     "cards/link-card",
     "cards/product-card",
+    "cards/profile-card",
+    "cards/share-link-card",
     "cards/stat-card",
     "controls/bottom-nav",
     "controls/carousel",
@@ -248,6 +263,7 @@
     "ui/input",
     "ui/label",
     "ui/line-input",
+    "ui/login-screen",
     "ui/progress",
     "ui/roll-number",
     "ui/scroll-fade",
@@ -277,14 +293,17 @@
       "audio/tuner",
       "cards/link-card",
       "cards/product-card",
+      "cards/share-link-card",
       "controls/carousel",
       "controls/editable-list",
+      "controls/stepper",
       "ui/ai-button",
       "ui/bottom-sheet",
       "ui/drop-zone",
       "ui/float-accordion",
       "ui/floating-button",
       "ui/image-paste-box",
+      "ui/login-screen",
       "ui/search-input"
     ],
     "cards/link-card": [
@@ -313,6 +332,9 @@
       "ui/hero-number"
     ],
     "cards/product-card": [
+      "ui/image-paste-box"
+    ],
+    "controls/stepper": [
       "ui/image-paste-box"
     ],
     "ui/input": [
