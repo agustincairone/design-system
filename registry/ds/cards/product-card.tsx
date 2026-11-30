@@ -106,7 +106,8 @@ export function ProductCard({ item, onEdit, onDelete, searchLabel = "Buscar prod
         </div>
         <LinkCategory category={item.category} subcategory={item.subcategories?.[0]} />
       </div>
-      <Button asChild variant="secondary" size="sm" className="mt-auto w-full">
+      {/* en oscuro la ficha y `secondary` son el mismo gris: el botón va un paso más claro (`raised`) */}
+      <Button asChild variant="secondary" size="sm" className="mt-auto w-full dark:bg-raised">
         <a href={productSearchUrl(item)} target="_blank" rel="noopener noreferrer">
           <ScanSearch /> {searchLabel}
         </a>
