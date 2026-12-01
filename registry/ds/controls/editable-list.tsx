@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { BottomSheet, ConfirmSheet } from "@/components/ui/bottom-sheet"
 
 // Lista que se edita (diseño de bookmarks): una caja con una fila por cosa, para administrar una lista
-// (ej: las categorías y sus subcategorías). Cada fila: ícono opcional (va del color de la app, ej: ✸;
+// (ej: las categorías y sus subcategorías). Cada fila: ícono opcional (va del color de la app, ej: ✱;
 // un emoji queda con sus colores), nombre, un dato chico en gris (ej: "3 bookmarks"), lápiz y tacho.
 // - El lápiz convierte el nombre en un campo: Enter o el tilde guardan, Escape cancela. Si tocás otra
 //   cosa mientras escribís, se guarda lo escrito.
@@ -22,7 +22,7 @@ export type EditableItem = {
   label: string
   /** dato chico en gris al lado del nombre (ej: "3 bookmarks") */
   meta?: React.ReactNode
-  /** va antes del nombre, del color de la app (ej: "✸"); un emoji queda con sus colores */
+  /** va antes del nombre, del color de la app (ej: "✱"); un emoji queda con sus colores */
   icon?: React.ReactNode
   /** ítems de adentro: con esto la fila se abre (aunque esté vacío, para poder agregar) */
   children?: EditableItem[]

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 
 // Fichas de un link guardado (diseño de bookmarks, con la forma de las fichas del sistema): fondo `tile`,
 // imagen del link, ícono del sitio + título, editar y borrar, descripción, y la categoría con la
-// estrellita ✸ del color de la app (y la subcategoría abajo).
+// estrellita ✱ del color de la app (y la subcategoría abajo).
 // - LinkCard: la ficha de la grilla (2 columnas), con la imagen apaisada (16:9) y el botón para abrir el link encima.
 // - LinkRow: la fila de la lista (foto de 64px a la izquierda, como ItemRow), con abrir, editar y borrar a la derecha del título.
 // Si el link no trae imagen: el ícono del sitio (o el de la página) y el dominio, en gris.
@@ -132,7 +132,7 @@ export function LinkCategory({ category, subcategory, inline }: { category?: str
   return (
     <div className={cn("flex min-w-0 text-xs leading-tight", inline ? "items-center gap-1" : "flex-col gap-0.5")}>
       <p className="flex min-w-0 items-center gap-1 font-medium">
-        <span aria-hidden className="text-brand-text">✸</span>
+        <span aria-hidden className="text-brand-text">✱</span>
         <span className="truncate">{category}</span>
       </p>
       {subcategory && <p className="truncate text-muted-foreground">{inline && "· "}{subcategory}</p>}

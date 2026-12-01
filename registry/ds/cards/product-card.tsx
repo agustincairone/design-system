@@ -7,7 +7,7 @@ import { LinkCategory, domainOf } from "@/components/cards/link-card"
 
 // Fichas de un producto (diseño de wishlist, con la forma de las fichas del sistema): fondo `tile`,
 // la foto cuadrada entera (contain) con el zoom que se le dio, el nombre (hasta 2 líneas), editar y borrar,
-// y la categoría con la estrellita ✸ del color de la app.
+// y la categoría con la estrellita ✱ del color de la app.
 // - ProductCard: la ficha de la grilla (8px de relleno). Escala: fondo de la app → ficha `inset` (stone-100 /
 //   oscuro stone-800) → foto en blanco (en los dos modos) → encima de la foto, el botón de abrir el link en
 //   `secondary`. Abajo de todo, "Buscar producto" (Google Lens) de todo el ancho en `raised` (el nivel que
