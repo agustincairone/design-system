@@ -3,6 +3,7 @@
 export type Version = { v: string; date: string; items: string[] }
 
 export const VERSIONS: Version[] = [
+  { v: "v0.58.1", date: "01/12", items: ["Las filas que te llevan a otro lado cortan el valor largo con … en vez de agrandar la hoja; las hojas con pasos nunca se ensanchan por un texto largo."] },
   {
     v: "v0.58.0",
     date: "01/12",

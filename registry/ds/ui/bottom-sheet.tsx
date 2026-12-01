@@ -304,7 +304,7 @@ function SheetPanels({
 }) {
   const buttons = footer && <div className="flex gap-box-xs *:flex-1">{footer}</div>
   return (
-    <div data-slot="sheet-panels" className="relative grid">
+    <div data-slot="sheet-panels" className="relative grid grid-cols-[minmax(0,1fr)]">
       <div className={cn("col-start-1 row-start-1 flex flex-col gap-4", sizer && "[&>:last-child]:mt-auto", !showBase && "invisible")}>{base}</div>
       {sizer && (
         <div aria-hidden inert className="invisible col-start-1 row-start-1 flex flex-col gap-4">

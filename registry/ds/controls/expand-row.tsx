@@ -80,7 +80,7 @@ export function ExpandRow({
       <div data-slot="expand-row" className={cn("border-b border-border last:border-b-0", className)}>
         <button type="button" onClick={onClick} className={cn(ROW, indent(level), "outline-none hover:bg-secondary focus-visible:bg-secondary")}>
           <div className={cn("shrink-0", level === 0 && "font-medium")}>{title}</div>
-          <div className="min-w-0 flex-1 truncate text-right text-muted-foreground">{right}</div>
+          <div className="w-0 min-w-0 flex-1 truncate text-right text-muted-foreground">{right}</div>
           {media && <div className="shrink-0">{media}</div>}
           <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
         </button>
