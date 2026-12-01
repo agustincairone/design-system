@@ -15,7 +15,8 @@ import { LinkCategory, domainOf } from "@/components/cards/link-card"
 // - ProductRow: la fila de la lista (foto de 64px), con buscar, abrir, editar y borrar a la derecha del nombre.
 // - ProductPhoto: la foto sola (también va adentro de ImagePasteBox y del resumen antes de guardar).
 // - Con `onOpen`, tocar la ficha (fuera de sus botones) la abre: en wishlist abre una hoja con ProductDetail.
-// - ProductDetail: lo de adentro de esa hoja (como la página de un producto): la foto grande sobre el gris, el
+// - ProductDetail: lo de adentro de esa hoja (como la página de un producto): la foto en un rectángulo apaisado
+//   (2:1) sobre el gris, con multiply (el blanco de la foto se ve gris, solo en modo claro), el
 //   nombre, la categoría, la descripción (que no va en la ficha), el link de la tienda con un aviso de que puede
 //   no andar, y abajo el botón principal "Buscar producto".
 
@@ -42,12 +43,14 @@ export function productSearchUrl(item: ProductItem) {
 
 /** La foto entera (contain) con zoom. Fondo: `inset` (el primer gris, ej: en el resumen) o `white` (blanco en los
  * dos modos, en las fichas: van en gris y la foto en blanco). Si la foto no tiene fondo, se ve ese fondo.
- * `bare`: sin fondo ni bordes propios, para ir adentro de otra caja */
-export function ProductPhoto({ src, zoom = 1, small, bare, surface = "inset", className }: { src?: string | null; zoom?: number; small?: boolean; bare?: boolean; surface?: "inset" | "white"; className?: string }) {
+ * `bare`: sin fondo ni bordes propios, para ir adentro de otra caja.
+ * `multiply`: el blanco de la foto se funde con el fondo (se ve el gris). Solo en modo claro: en oscuro
+ * oscurecería todo el producto, así que ahí la caja va blanca (como las fichas). Para ProductDetail */
+export function ProductPhoto({ src, zoom = 1, small, bare, surface = "inset", multiply, className }: { src?: string | null; zoom?: number; small?: boolean; bare?: boolean; surface?: "inset" | "white"; multiply?: boolean; className?: string }) {
   const [failed, setFailed] = React.useState(false)
   React.useEffect(() => setFailed(false), [src])
   return (
-    <div className={cn(!bare && "relative rounded-sm", !bare && (surface === "white" ? "bg-white" : "bg-inset"), "flex items-center justify-center overflow-hidden", className)}>
+    <div className={cn(!bare && "relative rounded-sm", !bare && (surface === "white" ? "bg-white" : "bg-inset"), !bare && multiply && "dark:bg-white", "flex items-center justify-center overflow-hidden", className)}>
       {src && !failed ? (
         <img
           src={src}
@@ -55,7 +58,7 @@ export function ProductPhoto({ src, zoom = 1, small, bare, surface = "inset", cl
           draggable={false}
           onError={() => setFailed(true)}
           style={zoom !== 1 ? { transform: `scale(${zoom})` } : undefined}
-          className="absolute inset-0 size-full object-contain"
+          className={cn("absolute inset-0 size-full object-contain", multiply && "mix-blend-multiply dark:mix-blend-normal")}
         />
       ) : (
         <ImageIcon aria-hidden strokeWidth={1.5} className={cn(small ? "size-5" : "size-8", "text-muted-foreground")} />
@@ -163,7 +166,7 @@ export function ProductDetail({
 }) {
   return (
     <div data-slot="product-detail" className={cn("flex flex-col gap-box-m", className)}>
-      <ProductPhoto src={item.image} zoom={item.zoom} className="aspect-square w-full rounded-box-s" />
+      <ProductPhoto src={item.image} zoom={item.zoom} multiply className="aspect-[2/1] w-full rounded-box-s" />
       <div className="flex flex-col gap-box-xs">
         <p className="text-lg leading-tight font-medium tracking-tight">{titleOf(item)}</p>
         <LinkCategory category={item.category} subcategory={item.subcategories?.[0]} inline />
