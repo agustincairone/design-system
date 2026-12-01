@@ -176,7 +176,7 @@
       ]
     },
     "wishlist": {
-      "version": "v0.57.0",
+      "version": "v0.58.1",
       "pieces": [
         "cards/link-card",
         "cards/product-card",
@@ -184,6 +184,7 @@
         "cards/share-link-card",
         "controls/bottom-nav",
         "controls/editable-list",
+        "controls/expand-row",
         "controls/segmented",
         "controls/stepper",
         "theme-provider",
