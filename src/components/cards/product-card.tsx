@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ExternalLink, Image as ImageIcon, Pencil, ScanSearch, Trash2 } from "lucide-react"
+import { ExternalLink, Image as ImageIcon, Info, Pencil, ScanSearch, Trash2 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -14,10 +14,16 @@ import { LinkCategory, domainOf } from "@/components/cards/link-card"
 //   sigue a la ficha). Sin onEdit/onDelete queda solo para ver.
 // - ProductRow: la fila de la lista (foto de 64px), con buscar, abrir, editar y borrar a la derecha del nombre.
 // - ProductPhoto: la foto sola (también va adentro de ImagePasteBox y del resumen antes de guardar).
+// - Con `onOpen`, tocar la ficha (fuera de sus botones) la abre: en wishlist abre una hoja con ProductDetail.
+// - ProductDetail: lo de adentro de esa hoja (como la página de un producto): la foto grande sobre el gris, el
+//   nombre, la categoría, la descripción (que no va en la ficha), el link de la tienda con un aviso de que puede
+//   no andar, y abajo el botón principal "Buscar producto".
 
 export type ProductItem = {
   url?: string
   title?: string
+  /** texto corto con palabras para el buscador: no va en la ficha, sí en ProductDetail */
+  description?: string
   image?: string | null
   /** foto original (si la hay), para buscar en Google Lens */
   original?: string | null
@@ -68,11 +74,20 @@ function IconLink({ href, label, card, children }: { href: string; label: string
   )
 }
 
-type Handlers = { onEdit?: () => void; onDelete?: () => void }
+type Handlers = { onEdit?: () => void; onDelete?: () => void; onOpen?: () => void }
+
+// Lo que hace que toda la ficha se pueda tocar (los botones de adentro no la abren)
+const openable = (onOpen?: () => void) => onOpen ? {
+  role: "button" as const,
+  tabIndex: 0,
+  onClick: onOpen,
+  onKeyDown: (e: React.KeyboardEvent) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); onOpen() } },
+} : {}
+const stop = (e: React.SyntheticEvent) => e.stopPropagation()
 
 function Actions({ item, onEdit, onDelete, links }: Handlers & { item: ProductItem; links?: boolean }) {
   return (
-    <div className="-my-1 -mr-1 flex shrink-0 items-center">
+    <div className="-my-1 -mr-1 flex shrink-0 items-center" onClick={stop} onKeyDown={stop}>
       {links && <IconLink href={productSearchUrl(item)} label="Buscar en Google"><ScanSearch className="size-3.5" /></IconLink>}
       {links && item.url && <IconLink href={item.url} label="Abrir link"><ExternalLink className="size-3.5" /></IconLink>}
       {onEdit && (
@@ -91,13 +106,13 @@ function Actions({ item, onEdit, onDelete, links }: Handlers & { item: ProductIt
 
 const titleOf = (item: ProductItem) => item.title || (item.url ? domainOf(item.url) : "Sin nombre")
 
-export function ProductCard({ item, onEdit, onDelete, searchLabel = "Buscar producto", className }: Handlers & { item: ProductItem; searchLabel?: string; className?: string }) {
+export function ProductCard({ item, onEdit, onDelete, onOpen, searchLabel = "Buscar producto", className }: Handlers & { item: ProductItem; searchLabel?: string; className?: string }) {
   return (
-    <div data-slot="product-card" className={cn("flex min-w-0 flex-col gap-2 rounded-box-s bg-inset p-box-xs", className)}>
+    <div data-slot="product-card" {...openable(onOpen)} className={cn("flex min-w-0 flex-col gap-2 rounded-box-s bg-inset p-box-xs", onOpen && "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}>
       <div className="relative">
         <ProductPhoto src={item.image} zoom={item.zoom} surface="white" className="aspect-square w-full" />
         {item.url && (
-          <div className="absolute top-box-xs right-box-xs">
+          <div className="absolute top-box-xs right-box-xs" onClick={stop}>
             <IconLink card href={item.url} label="Abrir link"><ExternalLink className="size-3.5" /></IconLink>
           </div>
         )}
@@ -110,7 +125,7 @@ export function ProductCard({ item, onEdit, onDelete, searchLabel = "Buscar prod
         <LinkCategory category={item.category} subcategory={item.subcategories?.[0]} />
       </div>
       <Button asChild variant="raised" size="sm" className="mt-auto w-full">
-        <a href={productSearchUrl(item)} target="_blank" rel="noopener noreferrer">
+        <a href={productSearchUrl(item)} target="_blank" rel="noopener noreferrer" onClick={stop}>
           <ScanSearch /> {searchLabel}
         </a>
       </Button>
@@ -118,9 +133,9 @@ export function ProductCard({ item, onEdit, onDelete, searchLabel = "Buscar prod
   )
 }
 
-export function ProductRow({ item, onEdit, onDelete, className }: Handlers & { item: ProductItem; className?: string }) {
+export function ProductRow({ item, onEdit, onDelete, onOpen, className }: Handlers & { item: ProductItem; className?: string }) {
   return (
-    <div data-slot="product-row" className={cn("flex min-w-0 items-stretch gap-3 rounded-box-s bg-inset p-box-s", className)}>
+    <div data-slot="product-row" {...openable(onOpen)} className={cn("flex min-w-0 items-stretch gap-3 rounded-box-s bg-inset p-box-s", onOpen && "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}>
       <ProductPhoto src={item.image} zoom={item.zoom} small surface="white" className="size-16 shrink-0" />
       <div className="flex min-w-0 flex-1 flex-col justify-between gap-box-2xs">
         <div className="flex items-center gap-box-xs">
@@ -129,6 +144,47 @@ export function ProductRow({ item, onEdit, onDelete, className }: Handlers & { i
         </div>
         <LinkCategory category={item.category} subcategory={item.subcategories?.[0]} inline />
       </div>
+    </div>
+  )
+}
+
+export function ProductDetail({
+  item,
+  searchLabel = "Buscar producto",
+  linkLabel = "Link de la tienda",
+  linkWarning = "Este link puede no funcionar más o haber cambiado. Si no anda, usá Buscar producto.",
+  className,
+}: {
+  item: ProductItem
+  searchLabel?: string
+  linkLabel?: string
+  linkWarning?: string
+  className?: string
+}) {
+  return (
+    <div data-slot="product-detail" className={cn("flex flex-col gap-box-m", className)}>
+      <ProductPhoto src={item.image} zoom={item.zoom} className="aspect-square w-full rounded-box-s" />
+      <div className="flex flex-col gap-box-xs">
+        <p className="text-lg leading-tight font-medium tracking-tight">{titleOf(item)}</p>
+        <LinkCategory category={item.category} subcategory={item.subcategories?.[0]} inline />
+      </div>
+      {item.description && <p className="text-sm text-muted-foreground">{item.description}</p>}
+      {item.url && (
+        <div className="flex flex-col gap-box-xs rounded-box-s bg-inset p-box-s">
+          <a href={item.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-box-xs text-sm font-medium">
+            <span className="min-w-0 flex-1 truncate">{linkLabel}: {domainOf(item.url)}</span>
+            <ExternalLink className="size-4 shrink-0 text-muted-foreground" />
+          </a>
+          <p className="flex gap-box-xs text-xs text-muted-foreground">
+            <Info className="mt-px size-3.5 shrink-0" /> {linkWarning}
+          </p>
+        </div>
+      )}
+      <Button asChild className="w-full">
+        <a href={productSearchUrl(item)} target="_blank" rel="noopener noreferrer">
+          <ScanSearch /> {searchLabel}
+        </a>
+      </Button>
     </div>
   )
 }

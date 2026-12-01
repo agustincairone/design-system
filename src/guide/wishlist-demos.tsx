@@ -1,7 +1,8 @@
 // Guía: ejemplos de las piezas de wishlist (ficha de producto, caja para pegar una imagen y resumen vertical).
 import * as React from "react"
 
-import { ProductCard, ProductPhoto, ProductRow, type ProductItem } from "@/components/cards/product-card"
+import { ProductCard, ProductDetail, ProductPhoto, ProductRow, type ProductItem } from "@/components/cards/product-card"
+import { ExpandList, ExpandRow } from "@/components/controls/expand-row"
 import { ImagePasteBox } from "@/components/ui/image-paste-box"
 import { SheetSummary } from "@/components/ui/bottom-sheet"
 import { ShareLinkCard } from "@/components/cards/share-link-card"
@@ -17,7 +18,7 @@ const photo = (fill: string) =>
   encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect x="110" y="70" width="180" height="260" rx="40" fill="${fill}"/><circle cx="200" cy="160" r="48" fill="#fff" opacity=".35"/><circle cx="200" cy="265" r="34" fill="#fff" opacity=".2"/></svg>`)
 
 const SAMPLE: ProductItem[] = [
-  { url: "https://example.com/parlante", title: "Parlante portátil gris oscuro", image: photo("#44403b"), zoom: 0.9, category: "Tecnología", subcategories: ["Audio"] },
+  { url: "https://example.com/parlante", title: "Parlante portátil gris oscuro", description: "Parlante bluetooth chico y resistente al agua, ideal para llevar a la playa o de viaje", image: photo("#44403b"), zoom: 0.9, category: "Tecnología", subcategories: ["Audio"] },
   { url: "https://example.com/parlante-turquesa", title: "Parlante portátil turquesa", image: photo("#0d9488"), category: "Tecnología", subcategories: ["Audio"] },
 ]
 
@@ -25,7 +26,7 @@ export function ProductCardsDemo() {
   return (
     <div className="flex w-full flex-col gap-box-m">
       <div className="grid max-w-md grid-cols-2 gap-box-gap">
-        {SAMPLE.map((p) => <ProductCard key={p.url} item={p} onEdit={() => {}} onDelete={() => {}} />)}
+        {SAMPLE.map((p) => <ProductCard key={p.url} item={p} onEdit={() => {}} onDelete={() => {}} onOpen={() => {}} />)}
       </div>
       <div className="max-w-md">
         <ProductRow item={SAMPLE[0]} onEdit={() => {}} onDelete={() => {}} />
@@ -104,6 +105,30 @@ export function PhotoStepperDemo() {
       <Stepper variant="photo" value={cut} min={0} max={100} step={10} format={(v) => `${v}%`} onChange={setCut} label="Cuánto borra">
         <Button type="button" variant="raised" size="icon-sm" aria-label="Cancelar"><X /></Button>
       </Stepper>
+    </div>
+  )
+}
+
+export function ProductDetailDemo() {
+  return (
+    <div className="w-full max-w-sm rounded-box-l bg-card p-box-l">
+      <ProductDetail item={SAMPLE[0]} />
+    </div>
+  )
+}
+
+export function EditRowsDemo() {
+  const item = SAMPLE[0]
+  return (
+    <div className="w-full max-w-sm">
+      <ExpandList>
+        <ExpandRow title="Imagen" onClick={() => {}} media={<ProductPhoto src={item.image} zoom={item.zoom} small surface="white" className="size-10" />} />
+        <ExpandRow title="Nombre" right={item.title} onClick={() => {}} />
+        <ExpandRow title="Descripción" right={item.description} onClick={() => {}} />
+        <ExpandRow title="Categoría" right={item.category} onClick={() => {}} />
+        <ExpandRow title="Subcategoría" right={item.subcategories?.[0]} onClick={() => {}} />
+        <ExpandRow title="Link" right="example.com" onClick={() => {}} />
+      </ExpandList>
     </div>
   )
 }

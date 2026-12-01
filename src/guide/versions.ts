@@ -4,6 +4,14 @@ export type Version = { v: string; date: string; items: string[] }
 
 export const VERSIONS: Version[] = [
   {
+    v: "v0.58.0",
+    date: "01/12",
+    items: [
+      "Filas que te llevan a otro lado: ExpandRow con `onClick` (flecha ›), el valor actual a la derecha y `media` para una miniatura. Para editar algo ya cargado.",
+      "Fichas de producto que se abren al tocarlas (`onOpen`), y ProductDetail: la hoja con la foto, la descripción, el link con su aviso y Buscar producto.",
+    ],
+  },
+  {
     v: "v0.57.0",
     date: "30/11",
     items: ["Fichas de producto en gris (`inset`) con la foto en blanco en los dos modos; \"Buscar producto\" en `raised` y abrir el link en `secondary`. ProductPhoto con `surface` (inset o white)."],

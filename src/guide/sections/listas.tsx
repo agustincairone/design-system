@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { Demo, Section } from "@/guide/layout"
 import { ItemCardsDemo, ScoresDemo, TallCardsDemo } from "@/guide/guide-demos"
 import { EditableListDemo, EditListSheetDemo, LinkCardsDemo } from "@/guide/link-demos"
-import { ProductCardsDemo, ProfileDemo, ShareLinkDemo } from "@/guide/wishlist-demos"
+import { EditRowsDemo, ProductCardsDemo, ProductDetailDemo, ProfileDemo, ShareLinkDemo } from "@/guide/wishlist-demos"
 import { StatCardsDemo } from "@/guide/no-coke-demos"
 import { IconListDemo } from "@/guide/gesture-demos"
 
@@ -99,6 +99,9 @@ export function ListasSection() {
         <Demo uses={["cards/product-card"]} label="Fichas de un producto (de wishlist): la foto cuadrada entera, con el zoom que se le dio, y encima buscar en Google Lens y abrir el link. Nombre de hasta 2 líneas, editar y borrar, y la categoría con la estrellita. Y la fila de la lista" className="block">
           <ProductCardsDemo />
         </Demo>
+        <Demo uses={["cards/product-card"]} label="Detalle de un producto (de wishlist): lo que se abre al tocar la ficha. Foto grande sobre el gris, nombre, categoría, la descripción (que no va en la ficha), el link de la tienda con un aviso de que puede no andar, y Buscar producto como botón principal">
+          <ProductDetailDemo />
+        </Demo>
         <Demo uses={["cards/share-link-card"]} label="Compartir con un link (de wishlist): sin compartir, el botón para crear el link; compartido, el link en una caja gris, Copiar y Compartir, ver cómo la ven y dejar de compartir en rojo">
           <ShareLinkDemo />
         </Demo>
@@ -119,6 +122,9 @@ export function ListasSection() {
         </Demo>
         <Demo uses={["controls/expand-row"]} label="Filas que se abren en una hoja (ExpandList flush): de lado a lado, con el texto alineado con el título, como la lista que se edita en una hoja">
           <ExpandRowsSheetDemo />
+        </Demo>
+        <Demo uses={["controls/expand-row"]} label="Filas que te llevan a otro lado (con onClick): el dato a la izquierda, el valor actual en gris a la derecha (cortado con … si es largo), una miniatura si hace falta y la flecha ›. Para editar algo ya cargado: cada fila va directo a ese dato">
+          <EditRowsDemo />
         </Demo>
         <Demo uses={["controls/editable-list"]} label="Lista que se edita: para administrar una lista (ej: categorías y subcategorías). Lápiz para cambiar el nombre ahí mismo, tacho para borrar (la app pide confirmación), las de adentro se abren y + Agregar al final" className="block">
           <EditableListDemo />
