@@ -109,7 +109,7 @@
       ]
     },
     "bookmarks": {
-      "version": "v0.56.0",
+      "version": "v0.60.0",
       "pieces": [
         "cards/link-card",
         "cards/profile-card",
@@ -176,7 +176,7 @@
       ]
     },
     "wishlist": {
-      "version": "v0.59.0",
+      "version": "v0.60.0",
       "pieces": [
         "cards/link-card",
         "cards/product-card",
