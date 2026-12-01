@@ -102,7 +102,7 @@ export function SummaryFieldsDemo() {
 // Lista que se edita: cambia de verdad (en una app, la lista viene de la base y borrar pide confirmación)
 const plural = (n: number) => `${n} bookmark${n !== 1 ? "s" : ""}`
 const sub = (name: string, n: number): EditableItem => ({ id: name, label: name, meta: n === 0 ? "sin bookmarks" : plural(n) })
-const cat = (name: string, subs: EditableItem[]): EditableItem => ({ id: name, label: name, icon: "✸", meta: plural(subs.length), children: subs })
+const cat = (name: string, subs: EditableItem[]): EditableItem => ({ id: name, label: name, icon: "✱", meta: plural(subs.length), children: subs })
 
 export function EditableListDemo() {
   const [items, setItems] = React.useState<EditableItem[]>([
