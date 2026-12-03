@@ -19,6 +19,8 @@ import { LinkCategory, domainOf } from "@/components/cards/link-card"
 //   (2:1) sobre el gris, con multiply (el blanco de la foto se ve gris, solo en modo claro), el
 //   nombre, la categoría, la descripción (que no va en la ficha), el link de la tienda con un aviso de que puede
 //   no andar, y abajo el botón principal "Buscar producto".
+// - Precio (`price`): un rango aproximado en pesos (de unas tiendas, buscado cada tanto). En la ficha va abajo del
+//   nombre; en ProductDetail, con la fecha de cuándo se buscó y, si es de afuera, el aviso de que no suma impuestos.
 
 export type ProductItem = {
   url?: string
@@ -32,6 +34,42 @@ export type ProductItem = {
   zoom?: number
   category?: string
   subcategories?: string[]
+  /** precio aproximado en pesos: de min a max (si son iguales, uno solo), cuándo se buscó y si es de una tienda de afuera */
+  price?: ProductPrice | null
+}
+
+export type ProductPrice = {
+  min: number
+  max: number
+  /** fecha en que se buscó (ISO, ej: "2026-12-02") */
+  at?: string
+  /** true: no se vende en Argentina, es el precio de afuera pasado a pesos (sin impuestos ni envío) */
+  abroad?: boolean
+}
+
+const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+
+// Redondeado (es aproximado): a mil desde $10.000, a cien abajo de eso
+const roundPrice = (n: number) => Math.round(n / (n >= 10000 ? 1000 : 100)) * (n >= 10000 ? 1000 : 100)
+const pesos = (n: number) => "$" + roundPrice(n).toLocaleString("es-AR", { maximumFractionDigits: 0 })
+
+/** "$80.000 – $95.000" o "$80.000" si es uno solo. Vacío si no hay precio */
+export function formatPrice(price?: ProductPrice | null) {
+  if (!price || !(price.min > 0)) return ""
+  const max = price.max > price.min ? price.max : price.min
+  return roundPrice(max) === roundPrice(price.min) ? pesos(price.min) : `${pesos(price.min)} – ${pesos(max)}`
+}
+
+/** "dic 2026" */
+export function formatPriceDate(at?: string) {
+  const m = at && /^(\d{4})-(\d{2})/.exec(at)
+  return m ? `${MONTHS[+m[2] - 1]} ${m[1]}` : ""
+}
+
+function PriceLine({ price, className }: { price?: ProductPrice | null; className?: string }) {
+  const text = formatPrice(price)
+  if (!text) return null
+  return <p className={cn("text-sm leading-tight font-medium tabular-nums", className)}>{text}</p>
 }
 
 /** Google Lens con la foto del producto; sin foto, Google Imágenes por el nombre */
@@ -125,6 +163,7 @@ export function ProductCard({ item, onEdit, onDelete, onOpen, searchLabel = "Bus
           <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-tight font-medium">{titleOf(item)}</p>
           <Actions item={item} onEdit={onEdit} onDelete={onDelete} />
         </div>
+        <PriceLine price={item.price} />
         <LinkCategory category={item.category} subcategory={item.subcategories?.[0]} />
       </div>
       <Button asChild variant="raised" size="sm" className="mt-auto w-full">
@@ -145,6 +184,7 @@ export function ProductRow({ item, onEdit, onDelete, onOpen, className }: Handle
           <p className="line-clamp-2 min-w-0 flex-1 text-sm leading-tight font-medium">{titleOf(item)}</p>
           <Actions item={item} onEdit={onEdit} onDelete={onDelete} links />
         </div>
+        <PriceLine price={item.price} />
         <LinkCategory category={item.category} subcategory={item.subcategories?.[0]} inline />
       </div>
     </div>
@@ -156,14 +196,20 @@ export function ProductDetail({
   searchLabel = "Buscar producto",
   linkLabel = "Link de la tienda",
   linkWarning = "Este link puede no funcionar más o haber cambiado. Si no anda, usá Buscar producto.",
+  priceLabel = "Precio aproximado",
+  abroadLabel = "De tiendas de afuera, sin impuestos ni envío",
   className,
 }: {
   item: ProductItem
   searchLabel?: string
   linkLabel?: string
   linkWarning?: string
+  priceLabel?: string
+  abroadLabel?: string
   className?: string
 }) {
+  const price = formatPrice(item.price)
+  const priceDate = formatPriceDate(item.price?.at)
   return (
     <div data-slot="product-detail" className={cn("flex flex-col gap-box-m", className)}>
       <ProductPhoto src={item.image} zoom={item.zoom} multiply className="aspect-[2/1] w-full rounded-box-s" />
@@ -171,6 +217,15 @@ export function ProductDetail({
         <p className="text-lg leading-tight font-medium tracking-tight">{titleOf(item)}</p>
         <LinkCategory category={item.category} subcategory={item.subcategories?.[0]} inline />
       </div>
+      {price && (
+        <div className="flex flex-col gap-box-2xs">
+          <p className="text-xl leading-tight font-medium tracking-tight tabular-nums">{price}</p>
+          <p className="text-xs text-muted-foreground">
+            {[priceLabel, priceDate].filter(Boolean).join(" · ")}
+            {item.price?.abroad && <><br />{abroadLabel}</>}
+          </p>
+        </div>
+      )}
       {item.description && <p className="text-sm text-muted-foreground">{item.description}</p>}
       {item.url && (
         <div className="flex flex-col gap-box-xs rounded-box-s bg-inset p-box-s">
