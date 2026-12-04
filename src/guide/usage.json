@@ -176,7 +176,7 @@
       ]
     },
     "wishlist": {
-      "version": "v0.64.0",
+      "version": "v0.65.0",
       "pieces": [
         "cards/link-card",
         "cards/product-card",
