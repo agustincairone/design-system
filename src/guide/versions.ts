@@ -3,6 +3,7 @@
 export type Version = { v: string; date: string; items: string[] }
 
 export const VERSIONS: Version[] = [
+  { v: "v0.62.0", date: "04/12", items: ["Precio de la ficha más chico y gris; si es de afuera, al lado y chiquito \"sin impuestos ni envío\" (`note` para cambiarlo). ProductDetail: solo el precio (sin fecha ni rótulo), \"Dónde comprarlo\" con las tiendas del precio (`price.sources`) y el link guardado solo si no hay tiendas, compacto y en gris."] },
   { v: "v0.61.0", date: "02/12", items: ["Fichas de producto con precio aproximado en pesos (`price`: de min a max). En ProductDetail, con la fecha en que se buscó y, si es de afuera, el aviso de que no suma impuestos ni envío."] },
   { v: "v0.60.0", date: "01/12", items: ["La categoría de las fichas lleva ✱ en vez de ✸."] },
   { v: "v0.59.0", date: "01/12", items: ["ProductDetail: la foto en un rectángulo apaisado (2:1) con multiply (el blanco de la foto se ve sobre el gris; en oscuro la caja va blanca). ProductPhoto con `multiply`."] },

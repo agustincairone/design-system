@@ -18,7 +18,7 @@ const photo = (fill: string) =>
   encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect x="110" y="70" width="180" height="260" rx="40" fill="${fill}"/><circle cx="200" cy="160" r="48" fill="#fff" opacity=".35"/><circle cx="200" cy="265" r="34" fill="#fff" opacity=".2"/></svg>`)
 
 const SAMPLE: ProductItem[] = [
-  { url: "https://example.com/parlante", title: "Parlante portátil gris oscuro", description: "Parlante bluetooth chico y resistente al agua, ideal para llevar a la playa o de viaje", image: photo("#44403b"), zoom: 0.9, category: "Tecnología", subcategories: ["Audio"], price: { min: 82000, max: 96500, at: "2026-12-02" } },
+  { url: "https://example.com/parlante", title: "Parlante portátil gris oscuro", description: "Parlante bluetooth chico y resistente al agua, ideal para llevar a la playa o de viaje", image: photo("#44403b"), zoom: 0.9, category: "Tecnología", subcategories: ["Audio"], price: { min: 82000, max: 96500, at: "2026-12-02", sources: [{ store: "Mercado Libre", url: "https://example.com/ml", price: 82000 }, { store: "Tienda de audio", url: "https://example.com/audio", price: 89900 }, { store: "Otra tienda", url: "https://example.com/otra", price: 96500 }] } },
   { url: "https://example.com/parlante-turquesa", title: "Parlante portátil turquesa", image: photo("#0d9488"), price: { min: 98000, max: 98000, at: "2026-12-02", abroad: true }, category: "Tecnología", subcategories: ["Audio"] },
 ]
 

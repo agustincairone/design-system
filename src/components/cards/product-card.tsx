@@ -17,10 +17,11 @@ import { LinkCategory, domainOf } from "@/components/cards/link-card"
 // - Con `onOpen`, tocar la ficha (fuera de sus botones) la abre: en wishlist abre una hoja con ProductDetail.
 // - ProductDetail: lo de adentro de esa hoja (como la página de un producto): la foto en un rectángulo apaisado
 //   (2:1) sobre el gris, con multiply (el blanco de la foto se ve gris, solo en modo claro), el
-//   nombre, la categoría, la descripción (que no va en la ficha), el link de la tienda con un aviso de que puede
-//   no andar, y abajo el botón principal "Buscar producto".
+//   nombre, la categoría, el precio, la descripción (que no va en la ficha), "Dónde comprarlo" (las tiendas de
+//   donde salió el precio, con su link) y abajo el botón principal "Buscar producto". Tu link (el que pegaste) solo
+//   aparece si no hay tiendas, compacto y en gris, con el aviso de que puede no andar.
 // - Precio (`price`): un rango aproximado en pesos (de unas tiendas, buscado cada tanto). En la ficha va abajo del
-//   nombre; en ProductDetail, con la fecha de cuándo se buscó y, si es de afuera, el aviso de que no suma impuestos.
+//   nombre, chico y gris; en ProductDetail, grande. Si es de afuera, al lado y chiquito "sin impuestos ni envío".
 
 export type ProductItem = {
   url?: string
@@ -43,9 +44,18 @@ export type ProductPrice = {
   max: number
   /** fecha en que se buscó (ISO, ej: "2026-12-02") */
   at?: string
-  /** true: no se vende en Argentina, es el precio de afuera pasado a pesos (sin impuestos ni envío) */
+  /** true: no se vende en Argentina (compra internacional o precio de afuera pasado a pesos): lleva la aclaración */
   abroad?: boolean
+  /** la aclaración que va al lado del precio si es de afuera (por defecto "sin impuestos ni envío") */
+  note?: string
+  /** las tiendas de donde salió el precio (hasta 3), para "Dónde comprarlo" */
+  sources?: PriceSource[]
 }
+
+export type PriceSource = { store: string; url: string; price?: number }
+
+const DEFAULT_NOTE = "sin impuestos ni envío"
+const noteOf = (price?: ProductPrice | null) => (price?.abroad ? price.note || DEFAULT_NOTE : "")
 
 const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 
@@ -66,10 +76,35 @@ export function formatPriceDate(at?: string) {
   return m ? `${MONTHS[+m[2] - 1]} ${m[1]}` : ""
 }
 
-function PriceLine({ price, className }: { price?: ProductPrice | null; className?: string }) {
+/** El precio y, si es de afuera, la aclaración chiquita al lado. `size="lg"` para ProductDetail */
+function PriceLine({ price, size, className }: { price?: ProductPrice | null; size?: "lg"; className?: string }) {
   const text = formatPrice(price)
   if (!text) return null
-  return <p className={cn("text-sm leading-tight font-medium tabular-nums", className)}>{text}</p>
+  const note = noteOf(price)
+  return (
+    <p className={cn("flex flex-wrap items-baseline gap-x-box-xs leading-tight tabular-nums", size === "lg" ? "text-xl font-medium tracking-tight" : "text-xs text-muted-foreground", className)}>
+      {text}
+      {note && <span className={cn("font-normal tracking-normal text-muted-foreground", size === "lg" ? "text-xs" : "text-[0.625rem]")}>{note}</span>}
+    </p>
+  )
+}
+
+/** "Dónde comprarlo": las tiendas de donde salió el precio, cada una con su precio y su link */
+function PriceSources({ sources, label }: { sources: PriceSource[]; label: string }) {
+  return (
+    <div className="flex flex-col gap-box-xs">
+      <p className="text-xs text-muted-foreground">{label}</p>
+      <div className="flex flex-col rounded-box-s bg-inset px-box-s py-box-2xs">
+        {sources.map((s, i) => (
+          <a key={i} href={s.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-box-xs py-box-xs text-sm">
+            <span className="min-w-0 flex-1 truncate">{s.store}</span>
+            {s.price ? <span className="shrink-0 text-muted-foreground tabular-nums">{pesos(s.price)}</span> : null}
+            <ExternalLink className="size-3.5 shrink-0 text-muted-foreground" />
+          </a>
+        ))}
+      </div>
+    </div>
+  )
 }
 
 /** Google Lens con la foto del producto; sin foto, Google Imágenes por el nombre */
@@ -194,22 +229,19 @@ export function ProductRow({ item, onEdit, onDelete, onOpen, className }: Handle
 export function ProductDetail({
   item,
   searchLabel = "Buscar producto",
-  linkLabel = "Link de la tienda",
-  linkWarning = "Este link puede no funcionar más o haber cambiado. Si no anda, usá Buscar producto.",
-  priceLabel = "Precio aproximado",
-  abroadLabel = "De tiendas de afuera, sin impuestos ni envío",
+  linkLabel = "Tu link",
+  linkWarning = "Puede no funcionar más. Si no anda, usá Buscar producto.",
+  sourcesLabel = "Dónde comprarlo",
   className,
 }: {
   item: ProductItem
   searchLabel?: string
   linkLabel?: string
   linkWarning?: string
-  priceLabel?: string
-  abroadLabel?: string
+  sourcesLabel?: string
   className?: string
 }) {
-  const price = formatPrice(item.price)
-  const priceDate = formatPriceDate(item.price?.at)
+  const sources = (item.price?.sources || []).filter(s => s?.url && s?.store).slice(0, 3)
   return (
     <div data-slot="product-detail" className={cn("flex flex-col gap-box-m", className)}>
       <ProductPhoto src={item.image} zoom={item.zoom} multiply className="aspect-[2/1] w-full rounded-box-s" />
@@ -217,27 +249,21 @@ export function ProductDetail({
         <p className="text-lg leading-tight font-medium tracking-tight">{titleOf(item)}</p>
         <LinkCategory category={item.category} subcategory={item.subcategories?.[0]} inline />
       </div>
-      {price && (
-        <div className="flex flex-col gap-box-2xs">
-          <p className="text-xl leading-tight font-medium tracking-tight tabular-nums">{price}</p>
-          <p className="text-xs text-muted-foreground">
-            {[priceLabel, priceDate].filter(Boolean).join(" · ")}
-            {item.price?.abroad && <><br />{abroadLabel}</>}
-          </p>
-        </div>
-      )}
+      <PriceLine price={item.price} size="lg" />
       {item.description && <p className="text-sm text-muted-foreground">{item.description}</p>}
-      {item.url && (
-        <div className="flex flex-col gap-box-xs rounded-box-s bg-inset p-box-s">
-          <a href={item.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-box-xs text-sm font-medium">
-            <span className="min-w-0 flex-1 truncate">{linkLabel}: {domainOf(item.url)}</span>
-            <ExternalLink className="size-4 shrink-0 text-muted-foreground" />
+      {sources.length > 0 ? (
+        <PriceSources sources={sources} label={sourcesLabel} />
+      ) : item.url ? (
+        <div className="flex flex-col gap-box-2xs text-xs text-muted-foreground">
+          <a href={item.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-box-xs">
+            <span className="min-w-0 truncate">{linkLabel}: {domainOf(item.url)}</span>
+            <ExternalLink className="size-3.5 shrink-0" />
           </a>
-          <p className="flex gap-box-xs text-xs text-muted-foreground">
+          <p className="flex gap-box-xs">
             <Info className="mt-px size-3.5 shrink-0" /> {linkWarning}
           </p>
         </div>
-      )}
+      ) : null}
       <Button asChild className="w-full">
         <a href={productSearchUrl(item)} target="_blank" rel="noopener noreferrer">
           <ScanSearch /> {searchLabel}
