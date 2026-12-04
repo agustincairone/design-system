@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ExternalLink, Image as ImageIcon, Info, Pencil, ScanSearch, Trash2 } from "lucide-react"
+import { ExternalLink, Image as ImageIcon, Pencil, ShoppingBag, Trash2 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -10,18 +10,17 @@ import { LinkCategory, domainOf } from "@/components/cards/link-card"
 // y la categoría con la estrellita ✱ del color de la app.
 // - ProductCard: la ficha de la grilla (8px de relleno). Escala: fondo de la app → ficha `inset` (stone-100 /
 //   oscuro stone-800) → foto en blanco (en los dos modos) → encima de la foto, el botón de abrir el link en
-//   `secondary`. Abajo de todo, "Buscar producto" (Google Lens) de todo el ancho en `raised` (el nivel que
-//   sigue a la ficha). Sin onEdit/onDelete queda solo para ver.
-// - ProductRow: la fila de la lista (foto de 64px), con buscar, abrir, editar y borrar a la derecha del nombre.
+//   `secondary`. Abajo de todo, "Dónde comprarlo" (Google Shopping con el nombre) de todo el ancho en `raised`
+//   (el nivel que sigue a la ficha). Sin onEdit/onDelete queda solo para ver.
+// - ProductRow: la fila de la lista (foto de 64px), con dónde comprarlo, abrir, editar y borrar a la derecha del nombre.
 // - ProductPhoto: la foto sola (también va adentro de ImagePasteBox y del resumen antes de guardar).
 // - Con `onOpen`, tocar la ficha (fuera de sus botones) la abre: en wishlist abre una hoja con ProductDetail.
 // - ProductDetail: lo de adentro de esa hoja (como la página de un producto): la foto en un rectángulo apaisado
 //   (2:1) sobre el gris, con multiply (el blanco de la foto se ve gris, solo en modo claro), el
-//   nombre, la categoría, el precio, la descripción (que no va en la ficha), "Dónde comprarlo" (las tiendas de
-//   donde salió el precio, con su link) y abajo el botón principal "Buscar producto". Tu link (el que pegaste) solo
-//   aparece si no hay tiendas, compacto y en gris, con el aviso de que puede no andar.
+//   nombre, la categoría, el precio, la descripción (que no va en la ficha) y abajo el botón principal "Dónde
+//   comprarlo". El link guardado no se muestra (solo se ve al editar); las tiendas del precio se guardan pero no se listan.
 // - Precio (`price`): un rango aproximado en pesos (de unas tiendas, buscado cada tanto). En la ficha va abajo del
-//   nombre, chico y gris; en ProductDetail, grande. Si es de afuera, al lado y chiquito "sin impuestos ni envío".
+//   nombre, en gris; en ProductDetail, grande y, si es de afuera, al lado y chiquito "sin impuestos ni envío".
 
 export type ProductItem = {
   url?: string
@@ -76,34 +75,16 @@ export function formatPriceDate(at?: string) {
   return m ? `${MONTHS[+m[2] - 1]} ${m[1]}` : ""
 }
 
-/** El precio y, si es de afuera, la aclaración chiquita al lado. `size="lg"` para ProductDetail */
+/** El precio. `size="lg"` (ProductDetail): grande y, si es de afuera, la aclaración chiquita al lado */
 function PriceLine({ price, size, className }: { price?: ProductPrice | null; size?: "lg"; className?: string }) {
   const text = formatPrice(price)
   if (!text) return null
-  const note = noteOf(price)
+  const note = size === "lg" ? noteOf(price) : ""
   return (
-    <p className={cn("flex flex-wrap items-baseline gap-x-box-xs leading-tight tabular-nums", size === "lg" ? "text-xl font-medium tracking-tight" : "text-xs text-muted-foreground", className)}>
+    <p className={cn("flex flex-wrap items-baseline gap-x-box-xs leading-tight tabular-nums", size === "lg" ? "text-xl font-medium tracking-tight" : "text-sm text-muted-foreground", className)}>
       {text}
-      {note && <span className={cn("font-normal tracking-normal text-muted-foreground", size === "lg" ? "text-xs" : "text-[0.625rem]")}>{note}</span>}
+      {note && <span className="text-xs font-normal tracking-normal text-muted-foreground">{note}</span>}
     </p>
-  )
-}
-
-/** "Dónde comprarlo": las tiendas de donde salió el precio, cada una con su precio y su link */
-function PriceSources({ sources, label }: { sources: PriceSource[]; label: string }) {
-  return (
-    <div className="flex flex-col gap-box-xs">
-      <p className="text-xs text-muted-foreground">{label}</p>
-      <div className="flex flex-col rounded-box-s bg-inset px-box-s py-box-2xs">
-        {sources.map((s, i) => (
-          <a key={i} href={s.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-box-xs py-box-xs text-sm">
-            <span className="min-w-0 flex-1 truncate">{s.store}</span>
-            {s.price ? <span className="shrink-0 text-muted-foreground tabular-nums">{pesos(s.price)}</span> : null}
-            <ExternalLink className="size-3.5 shrink-0 text-muted-foreground" />
-          </a>
-        ))}
-      </div>
-    </div>
   )
 }
 
@@ -112,6 +93,12 @@ export function productSearchUrl(item: ProductItem) {
   const img = item.original || item.image
   if (img) return `https://lens.google.com/uploadbyurl?url=${encodeURIComponent(img)}`
   return `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(item.title || item.url || "")}`
+}
+
+/** "Dónde comprarlo": Google Shopping (Argentina) con el nombre, que muestra tiendas y precios. Sin nombre, Google Lens con la foto */
+export function productShopUrl(item: ProductItem) {
+  if (item.title) return `https://www.google.com/search?tbm=shop&gl=ar&hl=es-419&q=${encodeURIComponent(item.title)}`
+  return productSearchUrl(item)
 }
 
 /** La foto entera (contain) con zoom. Fondo: `inset` (el primer gris, ej: en el resumen) o `white` (blanco en los
@@ -164,7 +151,7 @@ const stop = (e: React.SyntheticEvent) => e.stopPropagation()
 function Actions({ item, onEdit, onDelete, links }: Handlers & { item: ProductItem; links?: boolean }) {
   return (
     <div className="-my-1 -mr-1 flex shrink-0 items-center" onClick={stop} onKeyDown={stop}>
-      {links && <IconLink href={productSearchUrl(item)} label="Buscar en Google"><ScanSearch className="size-3.5" /></IconLink>}
+      {links && <IconLink href={productShopUrl(item)} label="Dónde comprarlo"><ShoppingBag className="size-3.5" /></IconLink>}
       {links && item.url && <IconLink href={item.url} label="Abrir link"><ExternalLink className="size-3.5" /></IconLink>}
       {onEdit && (
         <Button variant="ghost" size="icon-sm" aria-label="Editar" className="text-muted-foreground" onClick={onEdit}>
@@ -182,7 +169,7 @@ function Actions({ item, onEdit, onDelete, links }: Handlers & { item: ProductIt
 
 const titleOf = (item: ProductItem) => item.title || (item.url ? domainOf(item.url) : "Sin nombre")
 
-export function ProductCard({ item, onEdit, onDelete, onOpen, searchLabel = "Buscar producto", className }: Handlers & { item: ProductItem; searchLabel?: string; className?: string }) {
+export function ProductCard({ item, onEdit, onDelete, onOpen, searchLabel = "Dónde comprarlo", className }: Handlers & { item: ProductItem; searchLabel?: string; className?: string }) {
   return (
     <div data-slot="product-card" {...openable(onOpen)} className={cn("flex min-w-0 flex-col gap-2 rounded-box-s bg-inset p-box-xs", onOpen && "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}>
       <div className="relative">
@@ -202,8 +189,8 @@ export function ProductCard({ item, onEdit, onDelete, onOpen, searchLabel = "Bus
         <LinkCategory category={item.category} subcategory={item.subcategories?.[0]} />
       </div>
       <Button asChild variant="raised" size="sm" className="mt-auto w-full">
-        <a href={productSearchUrl(item)} target="_blank" rel="noopener noreferrer" onClick={stop}>
-          <ScanSearch /> {searchLabel}
+        <a href={productShopUrl(item)} target="_blank" rel="noopener noreferrer" onClick={stop}>
+          <ShoppingBag /> {searchLabel}
         </a>
       </Button>
     </div>
@@ -228,20 +215,13 @@ export function ProductRow({ item, onEdit, onDelete, onOpen, className }: Handle
 
 export function ProductDetail({
   item,
-  searchLabel = "Buscar producto",
-  linkLabel = "Tu link",
-  linkWarning = "Puede no funcionar más. Si no anda, usá Buscar producto.",
-  sourcesLabel = "Dónde comprarlo",
+  searchLabel = "Dónde comprarlo",
   className,
 }: {
   item: ProductItem
   searchLabel?: string
-  linkLabel?: string
-  linkWarning?: string
-  sourcesLabel?: string
   className?: string
 }) {
-  const sources = (item.price?.sources || []).filter(s => s?.url && s?.store).slice(0, 3)
   return (
     <div data-slot="product-detail" className={cn("flex flex-col gap-box-m", className)}>
       <ProductPhoto src={item.image} zoom={item.zoom} multiply className="aspect-[2/1] w-full rounded-box-s" />
@@ -251,22 +231,9 @@ export function ProductDetail({
       </div>
       <PriceLine price={item.price} size="lg" />
       {item.description && <p className="text-sm text-muted-foreground">{item.description}</p>}
-      {sources.length > 0 ? (
-        <PriceSources sources={sources} label={sourcesLabel} />
-      ) : item.url ? (
-        <div className="flex flex-col gap-box-2xs text-xs text-muted-foreground">
-          <a href={item.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-box-xs">
-            <span className="min-w-0 truncate">{linkLabel}: {domainOf(item.url)}</span>
-            <ExternalLink className="size-3.5 shrink-0" />
-          </a>
-          <p className="flex gap-box-xs">
-            <Info className="mt-px size-3.5 shrink-0" /> {linkWarning}
-          </p>
-        </div>
-      ) : null}
       <Button asChild className="w-full">
-        <a href={productSearchUrl(item)} target="_blank" rel="noopener noreferrer">
-          <ScanSearch /> {searchLabel}
+        <a href={productShopUrl(item)} target="_blank" rel="noopener noreferrer">
+          <ShoppingBag /> {searchLabel}
         </a>
       </Button>
     </div>

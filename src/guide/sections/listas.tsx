@@ -99,7 +99,7 @@ export function ListasSection() {
         <Demo uses={["cards/product-card"]} label="Fichas de un producto (de wishlist): la foto cuadrada entera, con el zoom que se le dio, y encima buscar en Google Lens y abrir el link. Nombre de hasta 2 líneas, editar y borrar, y la categoría con la estrellita. Y la fila de la lista" className="block">
           <ProductCardsDemo />
         </Demo>
-        <Demo uses={["cards/product-card"]} label="Detalle de un producto (de wishlist): lo que se abre al tocar la ficha. Foto grande sobre el gris, nombre, categoría, la descripción (que no va en la ficha), el link de la tienda con un aviso de que puede no andar, y Buscar producto como botón principal">
+        <Demo uses={["cards/product-card"]} label="Detalle de un producto (de wishlist): lo que se abre al tocar la ficha. Foto grande sobre el gris, nombre, categoría, el precio, la descripción (que no va en la ficha) y Dónde comprarlo (Google Shopping) como botón principal">
           <ProductDetailDemo />
         </Demo>
         <Demo uses={["cards/share-link-card"]} label="Compartir con un link (de wishlist): sin compartir, el botón para crear el link; compartido, el link en una caja gris, Copiar y Compartir, ver cómo la ven y dejar de compartir en rojo">
