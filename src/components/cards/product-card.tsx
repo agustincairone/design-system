@@ -95,9 +95,9 @@ export function productSearchUrl(item: ProductItem) {
   return `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(item.title || item.url || "")}`
 }
 
-/** "Dónde comprarlo": Google Shopping (Argentina) con el nombre, que muestra tiendas y precios. Sin nombre, Google Lens con la foto */
+/** "Dónde comprarlo": Google Lens con la foto (encuentra ese producto exacto y dónde lo venden); sin foto, Google Imágenes
+ * con el nombre. No Google Shopping: trae productos parecidos en vez del que buscás. */
 export function productShopUrl(item: ProductItem) {
-  if (item.title) return `https://www.google.com/search?tbm=shop&gl=ar&hl=es-419&q=${encodeURIComponent(item.title)}`
   return productSearchUrl(item)
 }
 
