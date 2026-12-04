@@ -3,6 +3,7 @@
 export type Version = { v: string; date: string; items: string[] }
 
 export const VERSIONS: Version[] = [
+  { v: "v0.65.0", date: "04/12", items: ["El precio se ve igual sea o no de afuera: ProductDetail ya no muestra \"sin impuestos ni envío\" (se va `price.note`; `abroad` queda como dato)."] },
   { v: "v0.64.0", date: "04/12", items: ["\"Dónde comprarlo\" vuelve a abrir Google Lens con la foto (el producto exacto), en vez de Google Shopping, que traía cualquier cosa."] },
   { v: "v0.63.0", date: "04/12", items: ["El botón de las fichas y de ProductDetail pasa a \"Dónde comprarlo\": abre Google Shopping de Argentina con el nombre (`productShopUrl`). ProductDetail ya no muestra el link guardado ni la lista de tiendas. El precio de la ficha vuelve a un tamaño más (gris) y sin la aclaración, que queda solo en ProductDetail."] },
   { v: "v0.62.0", date: "04/12", items: ["Precio de la ficha más chico y gris; si es de afuera, al lado y chiquito \"sin impuestos ni envío\" (`note` para cambiarlo). ProductDetail: solo el precio (sin fecha ni rótulo), \"Dónde comprarlo\" con las tiendas del precio (`price.sources`) y el link guardado solo si no hay tiendas, compacto y en gris."] },

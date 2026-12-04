@@ -20,7 +20,7 @@ import { LinkCategory, domainOf } from "@/components/cards/link-card"
 //   nombre, la categoría, el precio, la descripción (que no va en la ficha) y abajo el botón principal "Dónde
 //   comprarlo". El link guardado no se muestra (solo se ve al editar); las tiendas del precio se guardan pero no se listan.
 // - Precio (`price`): un rango aproximado en pesos (de unas tiendas, buscado cada tanto). En la ficha va abajo del
-//   nombre, en gris; en ProductDetail, grande y, si es de afuera, al lado y chiquito "sin impuestos ni envío".
+//   nombre, en gris; en ProductDetail, grande. Mismo formato sea o no de afuera (sin aclaraciones).
 
 export type ProductItem = {
   url?: string
@@ -43,18 +43,13 @@ export type ProductPrice = {
   max: number
   /** fecha en que se buscó (ISO, ej: "2026-12-02") */
   at?: string
-  /** true: no se vende en Argentina (compra internacional o precio de afuera pasado a pesos): lleva la aclaración */
+  /** true: no se vende en Argentina (compra internacional o precio de afuera pasado a pesos). No cambia cómo se ve */
   abroad?: boolean
-  /** la aclaración que va al lado del precio si es de afuera (por defecto "sin impuestos ni envío") */
-  note?: string
   /** las tiendas de donde salió el precio (hasta 3), para "Dónde comprarlo" */
   sources?: PriceSource[]
 }
 
 export type PriceSource = { store: string; url: string; price?: number }
-
-const DEFAULT_NOTE = "sin impuestos ni envío"
-const noteOf = (price?: ProductPrice | null) => (price?.abroad ? price.note || DEFAULT_NOTE : "")
 
 const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 
@@ -75,15 +70,13 @@ export function formatPriceDate(at?: string) {
   return m ? `${MONTHS[+m[2] - 1]} ${m[1]}` : ""
 }
 
-/** El precio. `size="lg"` (ProductDetail): grande y, si es de afuera, la aclaración chiquita al lado */
+/** El precio. `size="lg"` (ProductDetail): grande */
 function PriceLine({ price, size, className }: { price?: ProductPrice | null; size?: "lg"; className?: string }) {
   const text = formatPrice(price)
   if (!text) return null
-  const note = size === "lg" ? noteOf(price) : ""
   return (
-    <p className={cn("flex flex-wrap items-baseline gap-x-box-xs leading-tight tabular-nums", size === "lg" ? "text-xl font-medium tracking-tight" : "text-sm text-muted-foreground", className)}>
+    <p className={cn("leading-tight tabular-nums", size === "lg" ? "text-xl font-medium tracking-tight" : "text-sm text-muted-foreground", className)}>
       {text}
-      {note && <span className="text-xs font-normal tracking-normal text-muted-foreground">{note}</span>}
     </p>
   )
 }
