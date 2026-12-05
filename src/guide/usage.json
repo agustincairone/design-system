@@ -206,7 +206,7 @@
       ]
     },
     "mood": {
-      "version": "v0.67.0",
+      "version": "v0.68.0",
       "pieces": [
         "cards/stat-card",
         "controls/bottom-nav",
@@ -218,6 +218,7 @@
         "ui/badge",
         "ui/bottom-sheet",
         "ui/button",
+        "ui/chip",
         "ui/empty-state",
         "ui/login-screen",
         "ui/sonner",
