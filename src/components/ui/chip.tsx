@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 // Chip: opción chiquita que se prende y se apaga (filtros, valores guardados).
 // Apagado = borde gris; elegido = relleno del color principal.
 // Con `icon` lleva un ícono adelante; con `onRemove`, una cruz (del mismo color que el texto) para borrarlo.
-// Relleno de 8px a los costados. Varios chips van siempre adentro de un ChipGroup (4px entre uno y otro).
+// Relleno de 10px a los costados. Varios chips van siempre adentro de un ChipGroup (4px entre uno y otro).
 function Chip({
   selected = false,
   icon: Icon,
@@ -30,7 +30,7 @@ function Chip({
       aria-pressed={selected}
       disabled={disabled}
       className={cn(
-        "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-box-xs text-xs font-medium whitespace-nowrap transition-colors outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium whitespace-nowrap transition-colors outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
         selected
           ? "border-transparent bg-primary text-primary-foreground hover:bg-brand-hover"
           : onRemove
@@ -75,9 +75,9 @@ function ChipGroup({ scroll = false, className, ...props }: React.ComponentProps
 function ScoreChip({ label, value, max, className }: { label: React.ReactNode; value: React.ReactNode; max?: React.ReactNode; className?: string }) {
   return (
     <span data-slot="score-chip" className={cn("inline-flex h-8 shrink-0 items-stretch overflow-hidden rounded-full border border-input text-xs whitespace-nowrap dark:in-data-[variant=inset]:border-raised", className)}>
-      <span className="flex items-center pr-box-xs pl-box-s text-muted-foreground">{label}</span>
+      <span className="flex items-center pr-box-xs pl-3.5 text-muted-foreground">{label}</span>
       <span aria-hidden className="w-px bg-input dark:in-data-[variant=inset]:bg-raised" />
-      <span className="flex items-center pr-box-s pl-box-xs font-medium text-brand-text">
+      <span className="flex items-center pr-3.5 pl-box-xs font-medium text-brand-text">
         {value}
         {max != null && <span className="font-normal text-muted-foreground">/{max}</span>}
       </span>
