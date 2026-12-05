@@ -1,0 +1,30 @@
+/* Color de mood. Importalo después de theme.css */
+:root {
+  --brand: oklch(60.6% 0.25 292.717);
+  --brand-foreground: oklch(100% 0 0);
+  --brand-text: oklch(60.6% 0.25 292.717);
+  --primary: oklch(60.6% 0.25 292.717);
+  --primary-foreground: oklch(100% 0 0);
+  --ring: oklch(60.6% 0.25 292.717);
+  --chart-1: oklch(60.6% 0.25 292.717);
+  --sidebar-primary: oklch(60.6% 0.25 292.717);
+  --sidebar-primary-foreground: oklch(100% 0 0);
+  --sidebar-ring: oklch(60.6% 0.25 292.717);
+  --brand-strong: oklch(54.1% 0.281 293.009);
+  --brand-hover: oklch(70.2% 0.183 293.541);
+}
+
+.dark {
+  --brand: oklch(60.6% 0.25 292.717);
+  --brand-foreground: oklch(100% 0 0);
+  --brand-text: oklch(60.6% 0.25 292.717);
+  --primary: oklch(60.6% 0.25 292.717);
+  --primary-foreground: oklch(100% 0 0);
+  --ring: oklch(60.6% 0.25 292.717);
+  --chart-1: oklch(60.6% 0.25 292.717);
+  --sidebar-primary: oklch(60.6% 0.25 292.717);
+  --sidebar-primary-foreground: oklch(100% 0 0);
+  --sidebar-ring: oklch(60.6% 0.25 292.717);
+  --brand-strong: oklch(54.1% 0.281 293.009);
+  --brand-hover: oklch(70.2% 0.183 293.541);
+}
