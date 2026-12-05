@@ -204,6 +204,29 @@
         "ui/sonner",
         "ui/splash"
       ]
+    },
+    "mood": {
+      "version": "v0.66.0",
+      "pieces": [
+        "cards/stat-card",
+        "controls/bottom-nav",
+        "controls/editable-list",
+        "controls/segmented",
+        "controls/stepper",
+        "controls/tile-group",
+        "theme-provider",
+        "theme-toggle",
+        "ui/app-hero",
+        "ui/bottom-sheet",
+        "ui/button",
+        "ui/chip",
+        "ui/empty-state",
+        "ui/field-label",
+        "ui/login-screen",
+        "ui/sonner",
+        "ui/splash",
+        "ui/textarea"
+      ]
     }
   },
   "pieces": [

@@ -68,6 +68,13 @@ export const APPS: AppInfo[] = [
     url: "https://wishlist-jade-zeta.vercel.app",
     pending: [],
   },
+  {
+    id: "mood",
+    name: "mood",
+    brand: "mood",
+    url: "https://mood-tracker-one-gules.vercel.app",
+    pending: [],
+  },
 ]
 
 /** apps que todavía no usan el sistema */
