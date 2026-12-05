@@ -50,9 +50,9 @@ export const BRANDS: Record<BrandId, { name: string; light: Vars; dark: Vars }> 
     dark: { brand: "oklch(65.6% 0.241 354.308)", fg: "oklch(100% 0 0)", text: "oklch(65.6% 0.241 354.308)", strong: "oklch(59.2% 0.249 0.584)", hover: "oklch(71.8% 0.202 349.761)" },
   },
   mood: {
-    name: "mood (violet-500)",
-    light: { brand: "oklch(60.6% 0.25 292.717)", fg: "oklch(100% 0 0)", text: "oklch(60.6% 0.25 292.717)", strong: "oklch(54.1% 0.281 293.009)", hover: "oklch(70.2% 0.183 293.541)" },
-    dark: { brand: "oklch(60.6% 0.25 292.717)", fg: "oklch(100% 0 0)", text: "oklch(60.6% 0.25 292.717)", strong: "oklch(54.1% 0.281 293.009)", hover: "oklch(70.2% 0.183 293.541)" },
+    name: "mood (neutro, como outfit)",
+    light: { brand: "oklch(21.6% 0.006 56.043)", fg: "oklch(98.5% 0.001 106.423)", text: "oklch(21.6% 0.006 56.043)", strong: "oklch(37.4% 0.01 67.558)", hover: "oklch(26.8% 0.007 34.298)" },
+    dark: { brand: "oklch(97% 0.001 106.424)", fg: "oklch(21.6% 0.006 56.043)", text: "oklch(97% 0.001 106.424)", strong: "oklch(86.9% 0.005 56.366)", hover: "oklch(98.5% 0.001 106.423)" },
   },
 }
 
