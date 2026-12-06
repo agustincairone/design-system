@@ -206,8 +206,9 @@
       ]
     },
     "mood": {
-      "version": "v0.68.0",
+      "version": "v0.69.0",
       "pieces": [
+        "cards/profile-card",
         "cards/stat-card",
         "controls/bottom-nav",
         "controls/editable-list",
