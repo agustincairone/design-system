@@ -1364,6 +1364,26 @@
       ]
     },
     {
+      "name": "info-card",
+      "type": "registry:component",
+      "title": "info-card",
+      "description": "Caja con título y una (i) que abre la explicación, sin hover; para gráficos y listas (mood).",
+      "registryDependencies": [
+        "utils",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/cards/info-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/info-card.tsx"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
       "name": "drop-zone",
       "type": "registry:component",
       "title": "drop-zone",
