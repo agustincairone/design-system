@@ -3,6 +3,7 @@
 export type Version = { v: string; date: string; items: string[] }
 
 export const VERSIONS: Version[] = [
+  { v: "v0.70.0", date: "07/12", items: ["InfoCard (de mood): la caja con título y una (i) que abre la explicación, sin hover; para gráficos y listas.", "Botón on-color: blanco con texto oscuro en los dos modos, para usar encima de un color fuerte (ej: Modificar en la ficha del día de mood)."] },
   { v: "v0.69.0", date: "06/12", items: ["Nuevo tamaño de letra text-7xl (72px) para el número grande de una ficha alta (ej: las rachas de mood): entre los 48 de pantalla y los 108 del número principal."] },
   { v: "v0.68.0", date: "05/12", items: ["Chips, ScoreChip y Badge con 2px más de relleno a cada costado (Chip y Badge 10px, ScoreChip 14px en los extremos): el texto ya no queda tan pegado al borde."] },
   { v: "v0.67.0", date: "05/12", items: ["mood pasa a neutro como outfit-tracker (negro en claro, blanco en oscuro), para que se destaque el color del humor."] },

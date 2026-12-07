@@ -20,6 +20,9 @@ const buttonVariants = cva(
         // Lo que va encima de una caja gris (`inset`): blanco en claro, stone-700 en oscuro. Sin sombra ni borde.
         // Ej: Pegar otra y − + encima de la foto en wishlist
         raised: "bg-raised text-foreground hover:bg-brand hover:text-brand-foreground active:bg-brand-strong active:text-brand-foreground aria-expanded:bg-brand aria-expanded:text-brand-foreground disabled:text-muted-foreground disabled:opacity-100",
+        // Encima de un color fuerte (ej: la ficha del día en mood, del color del humor): blanco con texto oscuro en los
+        // dos modos, para que se lea sobre cualquier color
+        "on-color": "bg-white text-stone-900 hover:bg-white/90 active:bg-white/80 disabled:opacity-60",
         // Relleno blanco (en modo oscuro, del color de las cajas). Ej: flechas para cambiar de mes
         card: `bg-card text-foreground hover:bg-brand hover:text-brand-foreground active:bg-brand-strong active:text-brand-foreground ${FILLED_OFF}`,
         ghost:

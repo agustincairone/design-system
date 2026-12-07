@@ -27,6 +27,11 @@ export function BotonesSection() {
           <Button variant="destructive-link">Cancelar</Button>
           <Button disabled>Deshabilitado</Button>
         </Demo>
+        <Demo uses={["ui/button"]} label="Encima de un color fuerte (on-color, de mood): blanco con texto oscuro en los dos modos. Ej: Modificar en la ficha del día">
+          <div className="flex items-center gap-box-s rounded-box-l p-box-l" style={{ background: "#0ea5e9" }}>
+            <Button size="sm" variant="on-color">Modificar</Button>
+          </div>
+        </Demo>
         <Demo uses={["ui/button"]} label="Tamaños e íconos">
           <Button size="sm">Chico</Button>
           <Button>Normal</Button>

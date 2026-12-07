@@ -10,6 +10,7 @@ import { ItemCardsDemo, ScoresDemo, TallCardsDemo } from "@/guide/guide-demos"
 import { EditableListDemo, EditListSheetDemo, LinkCardsDemo } from "@/guide/link-demos"
 import { EditRowsDemo, ProductCardsDemo, ProductDetailDemo, ProfileDemo, ShareLinkDemo } from "@/guide/wishlist-demos"
 import { StatCardsDemo } from "@/guide/no-coke-demos"
+import { InfoCard } from "@/components/cards/info-card"
 import { IconListDemo } from "@/guide/gesture-demos"
 
 // Filas que se abren (ej: gastos por mes en Análisis de pay)
@@ -114,6 +115,9 @@ export function ListasSection() {
         <Demo uses={["cards/stat-card"]} label="Fichas de un dato (de no-coke): el número con su unidad arriba a la izquierda; qué es y a cuánto equivale abajo a la izquierda, con el espacio libre en el medio. Con explicación, toda la ficha se toca y lleva la (i)">
           <StatCardsDemo />
         </Demo>
+        <Demo uses={["cards/info-card"]} label="Caja con título y explicación (de mood): el título arriba a la izquierda y la (i) a la derecha, que abre la explicación; abajo una línea gris opcional y lo que lleve (un gráfico). La caja no se toca entera, solo la (i)">
+          <InfoCardDemo />
+        </Demo>
         <Demo uses={["ui/stars", "ui/chip"]} label="Estrellas (14px en las fichas, 16px en el detalle) y datos con puntaje: sólo muestran, no se tocan">
           <ScoresDemo />
         </Demo>
@@ -137,5 +141,18 @@ export function ListasSection() {
         </Demo>
       </div>
     </Section>
+  )
+}
+
+function InfoCardDemo() {
+  return (
+    <div className="flex w-full max-w-md flex-col gap-box-gap">
+      <InfoCard title="¿Cómo te sentís en la semana?" text="Los lunes suelen ser tus peores días." onInfo={() => {}}>
+        <div className="h-16 rounded-box-s bg-inset" />
+      </InfoCard>
+      <InfoCard title="Sin explicación">
+        <div className="h-10 rounded-box-s bg-inset" />
+      </InfoCard>
+    </div>
   )
 }
