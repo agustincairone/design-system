@@ -33,7 +33,7 @@ const same = (a: Where | null, b: Where) => !!a && a.id === b.id && a.parent ===
 
 function RowActions({ editing, onEdit, onSave, onDelete }: { editing: boolean; onEdit: () => void; onSave: () => void; onDelete: () => void }) {
   return (
-    <div className="-mr-1 flex shrink-0 items-center">
+    <div className="-mr-box-2xs flex shrink-0 items-center">
       {editing ? (
         <Button variant="ghost" size="icon-sm" aria-label="Guardar" className="text-brand-text" onClick={onSave}><Check className="size-3.5" /></Button>
       ) : (
@@ -147,7 +147,7 @@ export function EditableList({
           <div key={item.id} className="border-b border-border">
             <div className="flex items-center gap-box-s px-(--row-px) py-box-s">
               {isEditing ? (
-                <div className="flex min-w-0 flex-1 items-center gap-1.5">
+                <div className="flex min-w-0 flex-1 items-center gap-box-xs">
                   {iconSlot(item.icon)}
                   <NameInput strong value={editValue} onChange={setEditValue} onSave={() => saveEdit(item)} onCancel={cancelEdit} />
                 </div>
@@ -157,7 +157,7 @@ export function EditableList({
                   aria-expanded={canOpen ? isOpen : undefined}
                   disabled={!canOpen}
                   onClick={() => setOpen(isOpen ? null : item.id)}
-                  className="flex min-w-0 flex-1 items-center gap-1.5 self-stretch text-left disabled:cursor-default"
+                  className="flex min-w-0 flex-1 items-center gap-box-xs self-stretch text-left disabled:cursor-default"
                 >
                   {iconSlot(item.icon)}
                   <span className="truncate font-medium">{item.label}</span>
@@ -175,7 +175,7 @@ export function EditableList({
                   const childEditing = same(editing, there)
                   return (
                     <div key={child.id} className="flex items-center gap-box-s border-b border-border px-(--row-px) py-box-s">
-                      <div className="flex min-w-0 flex-1 items-center gap-1.5">
+                      <div className="flex min-w-0 flex-1 items-center gap-box-xs">
                         {iconSlot(item.icon, true)}
                         {childEditing ? (
                           <NameInput value={editValue} onChange={setEditValue} onSave={() => saveEdit(child, item)} onCancel={cancelEdit} />
@@ -192,14 +192,14 @@ export function EditableList({
                 })}
                 {onAdd && (adding === item.id ? (
                   <div className="flex items-center gap-box-s bg-inset px-(--row-px) py-box-s">
-                    <div className="flex min-w-0 flex-1 items-center gap-1.5">
+                    <div className="flex min-w-0 flex-1 items-center gap-box-xs">
                       {iconSlot(item.icon, true)}
                       <NameInput value={newValue} onChange={setNewValue} onSave={() => saveAdd(item)} onCancel={cancelAdd} placeholder={addChildPlaceholder} />
                     </div>
-                    <Button variant="ghost" size="icon-sm" aria-label="Agregar" className="-mr-1 text-brand-text" onClick={() => saveAdd(item)}><Check className="size-4" /></Button>
+                    <Button variant="ghost" size="icon-sm" aria-label="Agregar" className="-mr-box-2xs text-brand-text" onClick={() => saveAdd(item)}><Check className="size-4" /></Button>
                   </div>
                 ) : (
-                  <button type="button" onClick={() => startAdd(item.id)} className="flex w-full items-center gap-1.5 bg-inset px-(--row-px) py-box-m text-left font-medium text-brand-text hover:bg-card-hover">
+                  <button type="button" onClick={() => startAdd(item.id)} className="flex w-full items-center gap-box-xs bg-inset px-(--row-px) py-box-m text-left font-medium text-brand-text hover:bg-card-hover">
                     {iconSlot(item.icon, true)}+ {addChildLabel}
                   </button>
                 ))}
@@ -212,7 +212,7 @@ export function EditableList({
       {onAdd && (adding === "" ? (
         <div className="flex items-center gap-box-s px-(--row-px) py-box-s">
           <NameInput strong value={newValue} onChange={setNewValue} onSave={() => saveAdd()} onCancel={cancelAdd} placeholder={addPlaceholder} />
-          <Button variant="ghost" size="icon-sm" aria-label="Agregar" className="-mr-1 text-brand-text" onClick={() => saveAdd()}><Check className="size-4" /></Button>
+          <Button variant="ghost" size="icon-sm" aria-label="Agregar" className="-mr-box-2xs text-brand-text" onClick={() => saveAdd()}><Check className="size-4" /></Button>
         </div>
       ) : (
         <button type="button" onClick={() => startAdd("")} className="flex w-full items-center px-(--row-px) py-box-m text-left font-medium text-brand-text hover:bg-card-hover">
@@ -276,7 +276,7 @@ export function EditListSheet({
       <BottomSheet open={open && !asking} onOpenChange={(o) => { if (!o) tryClose() }} title={title}>
         <EditableList
           flush
-          className="-mt-4"
+          className="-mt-box-m"
           items={draft}
           onRename={(item, name, parent) => setDraft((d) => inside(d, parent, (l) => l.map((x) => (x.id === item.id ? { ...x, label: formatName(name) } : x))))}
           onDelete={(item, parent) => setDraft((d) => inside(d, parent, (l) => l.filter((x) => x.id !== item.id)))}

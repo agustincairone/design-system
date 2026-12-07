@@ -86,7 +86,7 @@ export function RotaryKnob({
   return (
     <div
       data-slot="rotary-knob"
-      className={cn("flex w-[76px] flex-col items-center gap-1", className)}
+      className={cn("flex w-[76px] flex-col items-center gap-box-2xs", className)}
       style={{ "--ctl": color ?? "var(--brand)" } as React.CSSProperties}
     >
       <span className="eyebrow max-w-full truncate">{label}</span>

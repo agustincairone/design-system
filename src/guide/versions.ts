@@ -3,6 +3,7 @@
 export type Version = { v: string; date: string; items: string[] }
 
 export const VERSIONS: Version[] = [
+  { v: "v0.71.0", date: "07/12", items: ["Todas las piezas usan sólo los espacios y redondeos del sistema, con su nombre (gap-box-xs, rounded-box-m), nunca números sueltos. Los 6, 10 y 14px pasan al paso más cercano (8, 12 y 16); los redondeos de campos, botones, menús y carteles, a box-s (12), box-m (16), bar (4) o full. Se ve casi igual.", "Nuevo espacio box-3xs (2px), sólo para lo muy fino: grillas de puntitos, separaciones entre pedazos de una barra y el borde de adentro de un control."] },
   { v: "v0.70.1", date: "07/12", items: ["Arreglo: el paquete lleva el mismo número que la versión (antes decía siempre 0.1.0), así al publicar una app siempre baja la versión nueva del sistema y no una guardada de antes."] },
   { v: "v0.70.0", date: "07/12", items: ["InfoCard (de mood): la caja con título y una (i) que abre la explicación, sin hover; para gráficos y listas.", "Botón on-color: blanco con texto oscuro en los dos modos, para usar encima de un color fuerte (ej: Modificar en la ficha del día de mood)."] },
   { v: "v0.69.0", date: "06/12", items: ["Nuevo tamaño de letra text-7xl (72px) para el número grande de una ficha alta (ej: las rachas de mood): entre los 48 de pantalla y los 108 del número principal."] },

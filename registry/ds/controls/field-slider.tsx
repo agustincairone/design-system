@@ -108,14 +108,14 @@ export function FieldSlider({
         aria-valuemax={max}
         aria-valuenow={value}
         className={cn(
-          "group/fs relative flex h-full min-h-48 w-14 cursor-ns-resize touch-none flex-col items-center overflow-hidden rounded-2xl bg-secondary outline-none select-none focus-visible:ring-4 focus-visible:ring-ring/40 in-data-[variant=inset]:bg-raised",
+          "group/fs relative flex h-full min-h-48 w-14 cursor-ns-resize touch-none flex-col items-center overflow-hidden rounded-box-m bg-secondary outline-none select-none focus-visible:ring-4 focus-visible:ring-ring/40 in-data-[variant=inset]:bg-raised",
           className
         )}
         {...handlers}
       >
         <div
           className={cn(
-            "absolute inset-x-0 bottom-0 rounded-2xl transition-colors",
+            "absolute inset-x-0 bottom-0 rounded-box-m transition-colors",
             active
               ? "bg-brand"
               : "bg-muted-foreground/15 group-hover/fs:bg-brand"
@@ -153,12 +153,12 @@ export function FieldSlider({
           })}
         {!hideText && (
           <>
-            <span className="relative pt-4 font-medium live-number">
+            <span className="relative pt-box-m font-medium live-number">
               {format(value)}
             </span>
             <span
               className={cn(
-                "relative mt-auto pb-3 text-xs transition-colors",
+                "relative mt-auto pb-box-s text-xs transition-colors",
                 active
                   ? "text-brand-foreground"
                   : "text-muted-foreground group-hover/fs:text-brand-foreground"
@@ -183,14 +183,14 @@ export function FieldSlider({
       aria-valuemax={max}
       aria-valuenow={value}
       className={cn(
-        "group/fs relative flex h-12 w-full cursor-ew-resize touch-none items-center overflow-hidden rounded-2xl bg-secondary outline-none select-none focus-visible:ring-4 focus-visible:ring-ring/40 in-data-[variant=inset]:bg-raised",
+        "group/fs relative flex h-12 w-full cursor-ew-resize touch-none items-center overflow-hidden rounded-box-m bg-secondary outline-none select-none focus-visible:ring-4 focus-visible:ring-ring/40 in-data-[variant=inset]:bg-raised",
         className
       )}
       {...handlers}
     >
       <div
         className={cn(
-          "absolute inset-y-0 left-0 rounded-2xl transition-colors",
+          "absolute inset-y-0 left-0 rounded-box-m transition-colors",
           active ? "bg-brand" : "bg-muted-foreground/15 group-hover/fs:bg-brand"
         )}
         style={{ width: `${(BASE + n * (1 - BASE)) * 100}%` }}
@@ -222,7 +222,7 @@ export function FieldSlider({
         })}
       <span
         className={cn(
-          "relative pl-4 transition-colors",
+          "relative pl-box-m transition-colors",
           active
             ? "text-brand-foreground"
             : "text-muted-foreground group-hover/fs:text-brand-foreground"
@@ -230,7 +230,7 @@ export function FieldSlider({
       >
         {label}
       </span>
-      <span className="relative ml-auto pr-4 font-medium live-number">
+      <span className="relative ml-auto pr-box-m font-medium live-number">
         {format(value)}
       </span>
     </div>

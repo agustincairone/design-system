@@ -51,7 +51,7 @@ export function FloatAccordion({
   }, [open, close])
 
   const header = (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-box-xs">
       <button type="button" onClick={toggle} aria-expanded={open} className="min-w-0 flex-1 truncate text-left text-sm font-medium outline-none">
         {title}
       </button>
@@ -69,7 +69,7 @@ export function FloatAccordion({
 
   return (
     <>
-      <div ref={ref} data-slot="float-accordion" className={cn("rounded-box-l bg-card p-4", open && "invisible", className)}>
+      <div ref={ref} data-slot="float-accordion" className={cn("rounded-box-l bg-card p-box-m", open && "invisible", className)}>
         {header}
       </div>
       {open &&
@@ -83,14 +83,14 @@ export function FloatAccordion({
             <div
               role="dialog"
               aria-modal
-              className="fixed z-50 flex max-h-[calc(100dvh-32px)] flex-col overflow-y-auto rounded-box-l bg-card p-4 text-card-foreground shadow-lg"
+              className="fixed z-50 flex max-h-[calc(100dvh-32px)] flex-col overflow-y-auto rounded-box-l bg-card p-box-m text-card-foreground shadow-lg"
               style={{ left: rect.left, width: rect.width, bottom: window.innerHeight - rect.bottom }}
             >
               {header}
               {/* el contenido crece de 0 a su alto; como la caja está anclada abajo, crece hacia arriba */}
               <div className={cn("grid transition-[grid-template-rows] duration-200 ease-out", grown ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
                 <div className="min-h-0 overflow-hidden">
-                  <div className="pt-3">{children}</div>
+                  <div className="pt-box-s">{children}</div>
                 </div>
               </div>
             </div>

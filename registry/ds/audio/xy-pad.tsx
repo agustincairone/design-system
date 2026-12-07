@@ -55,7 +55,7 @@ export function XYPad({
   }
 
   return (
-    <div data-slot="xy-pad" className={cn("flex flex-col items-center gap-2", className)}>
+    <div data-slot="xy-pad" className={cn("flex flex-col items-center gap-box-xs", className)}>
       <div
         role="group"
         aria-label={[labelX, labelY].filter(Boolean).join(" y ")}
@@ -85,7 +85,7 @@ export function XYPad({
         />
       </div>
       {(labelX || labelY) && (
-        <div className="flex gap-3 font-mono text-xs text-muted-foreground">
+        <div className="flex gap-box-s font-mono text-xs text-muted-foreground">
           {labelX && (
             <span>
               {labelX} <span className="live-number text-foreground">{Math.round(x * 100)}%</span>

@@ -21,7 +21,7 @@ type Step = { current: number; total: number }
 // Es el mismo en las hojas y en los pasos que van adentro de una caja de la página (ej: cargar un outfit).
 function StepHeader({ title, onClose, onBack, step, action, className }: { title: React.ReactNode; onClose?: () => void; onBack?: () => void; step?: Step; action?: React.ReactNode; className?: string }) {
   return (
-    <div data-slot="step-header" className={cn("flex items-center gap-3", className)}>
+    <div data-slot="step-header" className={cn("flex items-center gap-box-s", className)}>
       {onBack && (
         <Button variant="outline" size="icon-sm" aria-label="Volver" onClick={onBack}>
           <ChevronLeft className="size-4" />
@@ -41,10 +41,10 @@ function StepHeader({ title, onClose, onBack, step, action, className }: { title
 
 function SheetHeaderRow({ title, onClose, onBack, step, action }: { title: React.ReactNode; onClose: () => void; onBack?: () => void; step?: Step; action?: React.ReactNode }) {
   // en las hojas, con una línea divisoria de lado a lado debajo del título
-  return <StepHeader className="-mx-box-l border-b border-border px-box-l pb-4" title={title} onClose={onClose} onBack={onBack} step={step} action={action} />
+  return <StepHeader className="-mx-box-l border-b border-border px-box-l pb-box-m" title={title} onClose={onClose} onBack={onBack} step={step} action={action} />
 }
 
-const PANEL = "flex max-w-md flex-col gap-4 rounded-box-l bg-card p-box-l text-sm text-card-foreground shadow-lg"
+const PANEL = "flex max-w-md flex-col gap-box-m rounded-box-l bg-card p-box-l text-sm text-card-foreground shadow-lg"
 
 function BottomSheet({
   open,
@@ -73,7 +73,7 @@ function BottomSheet({
   if (inline) {
     if (!open) return null
     return (
-      <div className="flex h-full items-end justify-center bg-overlay p-4">
+      <div className="flex h-full items-end justify-center bg-overlay p-box-m">
         <div className={cn(PANEL, "w-full", className)}>
           <SheetHeaderRow title={title} onClose={() => onOpenChange(false)} onBack={onBack} step={step} action={action} />
           {children}
@@ -143,14 +143,14 @@ function SheetSummary({ title, lines, fields = [], image, vertical }: { title?: 
       {image && vertical ? (
         <div className="flex min-h-0 flex-1 flex-col gap-box-s">
           <div className="relative flex min-h-0 flex-1">
-            {typeof image === "string" ? <img src={image} alt="" className="size-full rounded-sm object-contain" /> : image}
+            {typeof image === "string" ? <img src={image} alt="" className="size-full rounded-box-s object-contain" /> : image}
           </div>
           <div className="flex min-w-0 flex-col gap-box-2xs">{content}</div>
         </div>
       ) : image ? (
         <div className="flex items-start gap-box-s">
           <div className="w-24 shrink-0">
-            {typeof image === "string" ? <img src={image} alt="" className="aspect-video w-full rounded-sm bg-raised object-cover" /> : image}
+            {typeof image === "string" ? <img src={image} alt="" className="aspect-video w-full rounded-box-s bg-raised object-cover" /> : image}
           </div>
           <div className="flex min-w-0 flex-1 flex-col gap-box-2xs">{content}</div>
         </div>
@@ -189,12 +189,12 @@ function ConfirmSheet({
 }) {
   return (
     <BottomSheet open={open} onOpenChange={onOpenChange} title={title} inline={inline}>
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-box-2xs">
         <p className="text-sm">{question}</p>
         {detail && <p className="text-sm text-muted-foreground">{detail}</p>}
       </div>
       {children}
-      <div className="flex gap-2">
+      <div className="flex gap-box-xs">
         <Button variant="secondary" className="flex-1" onClick={() => onOpenChange(false)}>{cancelLabel}</Button>
         <Button variant="destructive" className="flex-1" onClick={onConfirm}>{confirmLabel}</Button>
       </div>
@@ -236,7 +236,7 @@ function FilterSheet({
   }
   return (
     <BottomSheet open={open} onOpenChange={onOpenChange} title={title} inline={inline}>
-      <div className="-mx-box-l -mt-4">
+      <div className="-mx-box-l -mt-box-m">
         {groups.map((g) => {
           const chosen = value[g.key] ?? []
           const isOpen = openKey === g.key
@@ -246,7 +246,7 @@ function FilterSheet({
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setOpenKey(isOpen ? null : g.key)}
-                className="flex w-full items-center gap-3 px-box-l py-box-m text-left text-sm outline-none focus-visible:bg-secondary"
+                className="flex w-full items-center gap-box-s px-box-l py-box-m text-left text-sm outline-none focus-visible:bg-secondary"
               >
                 <span className="min-w-0 flex-1">
                   <span className="font-medium">{g.label}</span>
@@ -305,19 +305,19 @@ function SheetPanels({
   const buttons = footer && <div className="flex gap-box-xs *:flex-1">{footer}</div>
   return (
     <div data-slot="sheet-panels" className="relative grid grid-cols-[minmax(0,1fr)]">
-      <div className={cn("col-start-1 row-start-1 flex flex-col gap-4", sizer && "[&>:last-child]:mt-auto", !showBase && "invisible")}>{base}</div>
+      <div className={cn("col-start-1 row-start-1 flex flex-col gap-box-m", sizer && "[&>:last-child]:mt-auto", !showBase && "invisible")}>{base}</div>
       {sizer && (
-        <div aria-hidden inert className="invisible col-start-1 row-start-1 flex flex-col gap-4">
+        <div aria-hidden inert className="invisible col-start-1 row-start-1 flex flex-col gap-box-m">
           {top}
-          <div className="flex flex-col gap-4">{sizer}</div>
+          <div className="flex flex-col gap-box-m">{sizer}</div>
           {/* la fila de botones cuenta siempre, también en la pestaña principal (que trae los suyos) */}
           {buttons || <div className="flex"><Button tabIndex={-1}>&nbsp;</Button></div>}
         </div>
       )}
       {!showBase && (
-        <div className="absolute inset-0 flex flex-col gap-4">
+        <div className="absolute inset-0 flex flex-col gap-box-m">
           {top}
-          {fit ? <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden">{children}</div> : <PanelScroll center={center}>{children}</PanelScroll>}
+          {fit ? <div className="flex min-h-0 flex-1 flex-col gap-box-m overflow-hidden">{children}</div> : <PanelScroll center={center}>{children}</PanelScroll>}
           {buttons}
         </div>
       )}
@@ -330,9 +330,9 @@ function SheetPanels({
 function PanelScroll({ center, children }: { center?: boolean; children?: React.ReactNode }) {
   const more = useMoreBelow()
   return (
-    <div className="relative -mx-box-l -my-1 min-h-0 flex-1">
-      <div ref={more.ref} onScroll={more.onScroll} className="flex h-full flex-col overflow-y-auto px-box-l py-1">
-        <div className={cn("flex flex-col gap-4", center && "my-auto")}>{children}</div>
+    <div className="relative -mx-box-l -my-box-2xs min-h-0 flex-1">
+      <div ref={more.ref} onScroll={more.onScroll} className="flex h-full flex-col overflow-y-auto px-box-l py-box-2xs">
+        <div className={cn("flex flex-col gap-box-m", center && "my-auto")}>{children}</div>
       </div>
       <ScrollFade show={more.show} />
     </div>

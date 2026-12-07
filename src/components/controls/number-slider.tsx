@@ -30,7 +30,7 @@ export function NumberSlider({
     setDraft(null)
   }
   return (
-    <div data-slot="number-slider" className={cn("grid grid-cols-[minmax(0,6rem)_4rem_minmax(0,1fr)] items-center gap-3", className)}>
+    <div data-slot="number-slider" className={cn("grid grid-cols-[minmax(0,6rem)_4rem_minmax(0,1fr)] items-center gap-box-s", className)}>
       <label htmlFor={id} className="truncate text-sm text-muted-foreground">
         {label}
       </label>
@@ -48,7 +48,7 @@ export function NumberSlider({
           else return
           e.preventDefault()
         }}
-        className="live-number h-9 w-full rounded-full border border-transparent bg-secondary in-data-[variant=inset]:bg-raised px-3.5 font-mono text-sm outline-none focus-visible:border-brand"
+        className="live-number h-9 w-full rounded-full border border-transparent bg-secondary in-data-[variant=inset]:bg-raised px-box-m font-mono text-sm outline-none focus-visible:border-brand"
       />
       <Slider aria-label={label} min={min} max={max} step={step} value={[value]} onValueChange={([v]) => onChange(v)} />
     </div>

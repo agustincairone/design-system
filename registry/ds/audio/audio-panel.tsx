@@ -38,11 +38,11 @@ export function AudioPanel({
       )}
     >
       {title && (
-        <h4 className="mb-3 flex items-center gap-2 eyebrow">
+        <h4 className="mb-box-s flex items-center gap-box-xs eyebrow">
           <span
             className={cn(
               "dot",
-              live !== undefined && "mx-0.5 transition-[background,box-shadow]"
+              live !== undefined && "mx-box-3xs transition-[background,box-shadow]"
             )}
             style={
               live === undefined

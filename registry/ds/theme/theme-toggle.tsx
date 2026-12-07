@@ -4,9 +4,9 @@ import { cn } from "@/lib/utils"
 import { useTheme, type Theme } from "@/components/theme-provider"
 
 const OPTIONS: { value: Theme; label: string; icon: typeof Sun }[] = [
-  { value: "system", label: "System", icon: Monitor },
-  { value: "light", label: "Light", icon: Sun },
-  { value: "dark", label: "Dark", icon: Moon },
+  { value: "system", label: "Automático", icon: Monitor },
+  { value: "light", label: "Claro", icon: Sun },
+  { value: "dark", label: "Oscuro", icon: Moon },
 ]
 
 /** Selector de tema en forma de píldora, como el de vercel.com. */
@@ -16,9 +16,9 @@ export function ThemeToggle({ className }: { className?: string }) {
   return (
     <div
       role="radiogroup"
-      aria-label="Theme"
+      aria-label="Tema"
       className={cn(
-        "inline-flex items-center gap-0.5 rounded-full border border-input bg-background p-0.5",
+        "inline-flex items-center gap-box-3xs rounded-full border border-input bg-background p-box-3xs",
         className
       )}
     >

@@ -36,8 +36,8 @@ export function TabBar<T extends string | number>({
             aria-selected={on}
             onClick={() => onChange(o.value)}
             className={cn(
-              "flex min-w-0 flex-1 flex-col items-center justify-center px-2 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
-              Icon ? "gap-box-2xs py-box-s text-xs" : "gap-0.5 py-4 text-sm",
+              "flex min-w-0 flex-1 flex-col items-center justify-center px-box-xs transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset",
+              Icon ? "gap-box-2xs py-box-s text-xs" : "gap-box-3xs py-box-m text-sm",
               i < options.length - 1 && "border-r border-border",
               "relative bg-card after:absolute after:inset-x-0 after:-bottom-px after:h-[3px]",
               on ? "font-medium text-brand-text after:bg-brand" : "text-muted-foreground hover:text-foreground"

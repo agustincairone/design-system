@@ -24,7 +24,7 @@ function SearchInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="pr-10 pl-10"
+        className="pr-box-2xl pl-box-2xl"
         {...props}
       />
       {value && (

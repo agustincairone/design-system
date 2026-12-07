@@ -55,7 +55,7 @@ export function SplitSlider({
       aria-valuemax={1}
       aria-valuenow={n}
       aria-valuetext={`${left} ${pct(n)}, ${right} ${pct(1 - n)}`}
-      className={cn("group/split relative flex h-12 w-full cursor-ew-resize touch-none items-center gap-1.5 font-mono text-sm uppercase outline-none select-none focus-visible:[&>[data-handle]]:bg-brand", className)}
+      className={cn("group/split relative flex h-12 w-full cursor-ew-resize touch-none items-center gap-box-xs font-mono text-sm uppercase outline-none select-none focus-visible:[&>[data-handle]]:bg-brand", className)}
       onPointerDown={(e) => {
         e.currentTarget.setPointerCapture(e.pointerId)
         dragging.current = true
@@ -80,7 +80,7 @@ export function SplitSlider({
       }}
     >
       <div
-        className={cn("flex h-full min-w-0 items-center gap-2 overflow-hidden rounded-xl bg-brand whitespace-nowrap text-brand-foreground", !leftOut && "px-4")}
+        className={cn("flex h-full min-w-0 items-center gap-box-xs overflow-hidden rounded-box-m bg-brand whitespace-nowrap text-brand-foreground", !leftOut && "px-box-m")}
         style={{ width: `calc(${n} * (100% - 0.75rem - 4px))` }}
       >
         {!leftOut && leftText}
@@ -92,17 +92,17 @@ export function SplitSlider({
           active ? "bg-brand" : "bg-foreground group-hover/split:bg-brand"
         )}
       />
-      <div className={cn("flex h-full min-w-0 flex-1 items-center justify-end gap-2 overflow-hidden rounded-xl bg-secondary in-data-[variant=inset]:bg-raised whitespace-nowrap", !rightOut && "px-4")}>
+      <div className={cn("flex h-full min-w-0 flex-1 items-center justify-end gap-box-xs overflow-hidden rounded-box-m bg-secondary in-data-[variant=inset]:bg-raised whitespace-nowrap", !rightOut && "px-box-m")}>
         {!rightOut && rightText}
       </div>
       {leftOut && (
-        <div className="absolute bottom-full left-0 mb-2 flex gap-2 whitespace-nowrap">
+        <div className="absolute bottom-full left-0 mb-box-xs flex gap-box-xs whitespace-nowrap">
           <span className="text-muted-foreground">{left}</span>
           <span className="live-number font-semibold text-brand">{pct(n)}</span>
         </div>
       )}
       {rightOut && (
-        <div className="absolute right-0 bottom-full mb-2 flex gap-2 whitespace-nowrap">
+        <div className="absolute right-0 bottom-full mb-box-xs flex gap-box-xs whitespace-nowrap">
           <span className="live-number font-semibold">{pct(1 - n)}</span>
           <span className="text-muted-foreground">{right}</span>
         </div>

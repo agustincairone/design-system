@@ -35,7 +35,7 @@ export function Segmented<T extends string | number>({
       data-slot="segmented"
       role="radiogroup"
       aria-label={label}
-      className={cn(fill ? "flex w-full" : "inline-flex", "items-center gap-0.5 rounded-full bg-secondary in-data-[variant=inset]:bg-raised", size === "sm" ? "p-[3px]" : "p-1", className)}
+      className={cn(fill ? "flex w-full" : "inline-flex", "items-center gap-box-3xs rounded-full bg-secondary in-data-[variant=inset]:bg-raised", size === "sm" ? "p-box-3xs" : "p-box-2xs", className)}
     >
       {options.map((o) => {
         const on = o.value === value
@@ -50,9 +50,9 @@ export function Segmented<T extends string | number>({
             onClick={() => onChange(o.value)}
             className={cn(
               fill && "min-w-0 flex-1 truncate",
-              "inline-flex items-center justify-center gap-1.5 rounded-full font-medium transition-[color,background-color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-ring/50 [&_svg]:size-4 [&_svg]:shrink-0",
-              size === "sm" ? "h-[30px] text-sm" : "h-9 text-sm",
-              iconOnly ? (size === "sm" ? "w-[30px]" : "w-9") : size === "sm" ? "px-3" : "px-4",
+              "inline-flex items-center justify-center gap-box-xs rounded-full font-medium transition-[color,background-color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-ring/50 [&_svg]:size-4 [&_svg]:shrink-0",
+              size === "sm" ? "h-8 text-sm" : "h-9 text-sm",
+              iconOnly ? (size === "sm" ? "w-8" : "w-9") : size === "sm" ? "px-box-s" : "px-box-m",
               on ? "bg-raised text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
             )}
           >

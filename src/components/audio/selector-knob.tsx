@@ -40,7 +40,7 @@ export function SelectorKnob<T extends string | number>({
               type="button"
               onClick={() => go(i)}
               className={cn(
-                "absolute -translate-x-1/2 -translate-y-1/2 rounded-md px-1 font-mono text-xs transition-colors",
+                "absolute -translate-x-1/2 -translate-y-1/2 rounded-box-s px-box-2xs font-mono text-xs transition-colors",
                 i === idx ? "font-semibold text-brand" : "text-muted-foreground hover:text-foreground"
               )}
               style={{ left: c + r * Math.cos(rad), top: c + r * Math.sin(rad) }}
@@ -70,7 +70,7 @@ export function SelectorKnob<T extends string | number>({
           </span>
         </button>
       </div>
-      {label && <span className="-mt-3 text-sm text-muted-foreground">{label}</span>}
+      {label && <span className="-mt-box-s text-sm text-muted-foreground">{label}</span>}
     </div>
   )
 }

@@ -15,7 +15,7 @@ export function IconList({ items, className }: { items: IconListItem[]; classNam
           <span aria-hidden className="flex h-5 w-6 shrink-0 items-center justify-center text-xl leading-none text-brand [&_svg]:size-5">
             {item.icon}
           </span>
-          <div className="flex min-w-0 flex-col gap-1">
+          <div className="flex min-w-0 flex-col gap-box-2xs">
             {item.title && <span className="font-medium">{item.title}</span>}
             <span className={cn(item.title && "text-muted-foreground")}>{item.text}</span>
           </div>

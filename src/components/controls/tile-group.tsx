@@ -21,7 +21,7 @@ export function TileGroup<T extends string | number>({
   className?: string
 }) {
   return (
-    <div data-slot="tile-group" role="radiogroup" aria-label={label} className={cn(columns ? "grid auto-rows-fr gap-1.5" : "flex flex-wrap gap-1.5", className)}
+    <div data-slot="tile-group" role="radiogroup" aria-label={label} className={cn(columns ? "grid auto-rows-fr gap-box-xs" : "flex flex-wrap gap-box-xs", className)}
       style={columns ? { gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` } : undefined}
     >
       {options.map((o) => {
@@ -36,7 +36,7 @@ export function TileGroup<T extends string | number>({
             onClick={() => onChange(o.value)}
             className={cn(
               columns ? "h-full min-h-12 w-full" : "h-10 min-w-10",
-              "flex items-center justify-center rounded-box-s px-2 text-center text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand",
+              "flex items-center justify-center rounded-box-s px-box-xs text-center text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand",
               on
                 ? "bg-brand text-brand-foreground hover:bg-brand-hover"
                 : "bg-secondary text-foreground hover:bg-brand hover:text-brand-foreground in-data-[variant=inset]:bg-raised in-data-[variant=inset]:hover:bg-brand"

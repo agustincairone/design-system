@@ -69,7 +69,7 @@ export function ParamButtons({
 }) {
   if (!onPower && !onSolo) return null
   return (
-    <span className="inline-flex gap-1">
+    <span className="inline-flex gap-box-2xs">
       {onPower && <PowerButton off={off} onToggle={onPower} />}
       {onSolo && <SoloButton soloed={soloed} onToggle={onSolo} />}
     </span>

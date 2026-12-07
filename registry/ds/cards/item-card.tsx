@@ -42,7 +42,7 @@ export function ColorDots({ colors, size = 14 }: { colors?: { hex: string }[]; s
 
 export function ItemPhoto({ item, className, gray, framed = true, selected, tall }: { item: Item; className?: string; gray?: boolean; framed?: boolean; selected?: boolean; tall?: boolean }) {
   return (
-    <div className={cn("relative flex w-full items-center", tall ? "aspect-[3/4]" : "aspect-square", "justify-center overflow-hidden rounded-sm bg-raised", className)}>
+    <div className={cn("relative flex w-full items-center", tall ? "aspect-[3/4]" : "aspect-square", "justify-center overflow-hidden rounded-box-s bg-raised", className)}>
       {item.imageUrl ? (
         <img
           src={item.imageUrl}
@@ -67,7 +67,7 @@ export function ItemPhoto({ item, className, gray, framed = true, selected, tall
 // Texto de las fichas: 13px en la grilla, 11px (text-2xs) en las fichas chicas
 function ItemText({ item, size = "xs", className }: { item: Item; size?: "xs" | "2xs"; className?: string }) {
   return (
-    <div className={cn("flex min-w-0 flex-col items-center gap-0.5 text-center font-medium", size === "2xs" ? "text-2xs" : "text-xs leading-4", className)}>
+    <div className={cn("flex min-w-0 flex-col items-center gap-box-3xs text-center font-medium", size === "2xs" ? "text-2xs" : "text-xs leading-4", className)}>
       {item.marca && <p className="max-w-full truncate text-foreground">{item.marca}</p>}
       {item.modelo && <p className="max-w-full truncate text-muted-foreground">{item.modelo}</p>}
       {item.tipo && <p className="max-w-full truncate text-muted-foreground/70">{item.tipo}</p>}
@@ -97,7 +97,7 @@ export function ItemCard({ item, selected, onClick, className, style, layout = "
       onClick={onClick}
       style={style}
       className={cn(
-        "flex min-w-0 flex-col gap-2 rounded-box-s bg-tile p-box-s outline-none transition-shadow",
+        "flex min-w-0 flex-col gap-box-xs rounded-box-s bg-tile p-box-s outline-none transition-shadow",
         tall ? "items-stretch" : "items-center",
         onClick && "cursor-pointer hover:ring-[1.5px] hover:ring-brand focus-visible:ring-[1.5px] focus-visible:ring-brand",
         selected && "ring-[1.5px] ring-primary hover:ring-primary dark:ring-foreground dark:hover:ring-foreground",
@@ -120,7 +120,7 @@ export function ItemCard({ item, selected, onClick, className, style, layout = "
 // Ficha chiquita (ej: tabla del historial), foto de 60px
 export function ItemCardSmall({ item }: { item: Item }) {
   return (
-    <div className="flex flex-col items-center gap-1.5">
+    <div className="flex flex-col items-center gap-box-xs">
       <ItemPhoto item={item} className="size-[60px] bg-tile" />
       <ColorDots colors={item.colors} size={10} />
       <ItemText item={item} size="2xs" />
@@ -131,11 +131,11 @@ export function ItemCardSmall({ item }: { item: Item }) {
 // Fila horizontal: foto de 64px, texto y algo a la derecha (ej: cantidad de usos)
 export function ItemRow({ item, right, gray }: { item: Item; right?: React.ReactNode; gray?: boolean }) {
   return (
-    <div className="flex items-stretch gap-3 rounded-box-s bg-tile p-box-s">
+    <div className="flex items-stretch gap-box-s rounded-box-s bg-tile p-box-s">
       <ItemPhoto item={item} gray={gray} framed={false} className="size-16 shrink-0" />
       <div className="flex min-w-0 flex-1 flex-col justify-between">
         <ColorDots colors={item.colors} size={11} />
-        <div className="flex flex-col gap-0.5">
+        <div className="flex flex-col gap-box-3xs">
           {item.marca && <p className={cn("truncate text-xs font-medium", item.archived && "text-muted-foreground")}>{item.marca}</p>}
           <p className="truncate text-xs font-medium text-muted-foreground">{[item.modelo, item.tipo].filter(Boolean).join(" · ")}</p>
         </div>

@@ -79,9 +79,9 @@ export function ParamSlider({
     return (
       <div
         data-slot="param-slider"
-        className={cn("flex min-w-0 flex-col gap-1", className)}
+        className={cn("flex min-w-0 flex-col gap-box-2xs", className)}
       >
-        <div className="flex min-h-6 items-center gap-2">
+        <div className="flex min-h-6 items-center gap-box-xs">
           <span className="min-w-0 flex-1 truncate eyebrow">{label}</span>
           {valueText}
           <ParamButtons
@@ -99,9 +99,9 @@ export function ParamSlider({
   return (
     <div
       data-slot="param-slider"
-      className={cn("flex min-w-0 flex-col gap-1", className)}
+      className={cn("flex min-w-0 flex-col gap-box-2xs", className)}
     >
-      <div className="flex min-h-5 flex-wrap items-center justify-between gap-1">
+      <div className="flex min-h-5 flex-wrap items-center justify-between gap-box-2xs">
         <span className="shrink-0 eyebrow">{label}</span>
         <ParamButtons
           off={off}

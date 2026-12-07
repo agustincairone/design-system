@@ -43,7 +43,7 @@ function RowText({ level, title, sub }: { level: number; title: React.ReactNode;
   return (
     <div className="min-w-0 flex-1">
       <div className={cn("truncate", level === 0 && "font-medium", level >= 2 && "text-muted-foreground")}>{title}</div>
-      {sub && <div className="mt-0.5 text-xs text-muted-foreground">{sub}</div>}
+      {sub && <div className="mt-box-3xs text-xs text-muted-foreground">{sub}</div>}
     </div>
   )
 }

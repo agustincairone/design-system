@@ -19,10 +19,10 @@ export function EmptyState({
   className?: string
 }) {
   return (
-    <div data-slot="empty-state" className={cn("flex flex-col items-center gap-4 p-box-2xl text-center", className)}>
+    <div data-slot="empty-state" className={cn("flex flex-col items-center gap-box-m p-box-2xl text-center", className)}>
       <div className="flex size-16 items-center justify-center rounded-full bg-inset [&_svg]:size-8">{icon}</div>
       <div>
-        <p className="mb-1 text-lg leading-[1.2] font-semibold tracking-[-0.03em]">{title}</p>
+        <p className="mb-box-2xs text-lg leading-[1.2] font-semibold tracking-[-0.03em]">{title}</p>
         {text && <p className="text-sm text-muted-foreground">{text}</p>}
       </div>
       {children}

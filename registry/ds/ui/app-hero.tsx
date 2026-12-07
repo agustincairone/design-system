@@ -44,7 +44,7 @@ export function LiveDate({ className }: { className?: string }) {
     <span
       data-slot="live-date"
       className={cn(
-        "live-number font-readout inline-flex flex-col items-end gap-1 text-xl leading-none font-bold whitespace-nowrap @[30rem]/hero:mt-box-xs @[30rem]/hero:flex-row @[30rem]/hero:gap-0 @[30rem]/hero:text-2xl",
+        "live-number font-readout inline-flex flex-col items-end gap-box-2xs text-xl leading-none font-bold whitespace-nowrap @[30rem]/hero:mt-box-xs @[30rem]/hero:flex-row @[30rem]/hero:gap-0 @[30rem]/hero:text-2xl",
         className
       )}
     >
@@ -81,11 +81,11 @@ export function AppHero({
   className?: string
 }) {
   return (
-    <header data-slot="app-hero" className={cn("@container/hero relative flex items-stretch gap-6 pb-5", className)}>
-      <div className="grid min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-3 sm:gap-y-8">
+    <header data-slot="app-hero" className={cn("@container/hero relative flex items-stretch gap-box-xl pb-box-l", className)}>
+      <div className="grid min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)] gap-x-box-xl gap-y-box-s sm:gap-y-box-xl">
         <div className={cn("row-span-2 self-start", description && "sm:row-span-1")}>
           <h1 className="title-page">{name}</h1>
-          <p lang="ja" className="mt-2 text-lg leading-none whitespace-nowrap text-brand">
+          <p lang="ja" className="mt-box-xs text-lg leading-none whitespace-nowrap text-brand">
             {jp}
           </p>
         </div>
@@ -94,9 +94,9 @@ export function AppHero({
         </p>}
         {stats.length > 0 && (
           // Sin texto aparte, los números ocupan el alto del nombre: número arriba (con el nombre), etiqueta abajo (con el japonés).
-          <div className={cn("col-start-2 flex justify-end gap-5", description ? "row-start-2 self-end sm:row-span-2 sm:row-start-1" : "row-span-2 row-start-1 self-stretch")}>
+          <div className={cn("col-start-2 flex justify-end gap-box-l", description ? "row-start-2 self-end sm:row-span-2 sm:row-start-1" : "row-span-2 row-start-1 self-stretch")}>
             {stats.map((s) => (
-              <div key={s.label} className="flex flex-col items-end justify-between gap-1.5">
+              <div key={s.label} className="flex flex-col items-end justify-between gap-box-xs">
                 {React.isValidElement(s.value) ? (
                   s.value
                 ) : (
@@ -146,10 +146,10 @@ export function SectionHeader({
   className?: string
 }) {
   return (
-    <div data-slot="section-header" className={cn("flex items-baseline justify-between gap-4", className)}>
+    <div data-slot="section-header" className={cn("flex items-baseline justify-between gap-box-m", className)}>
       <h2 className="title-box min-w-0 truncate">{title}</h2>
       {value != null && value !== "" ? (
-        <div className="flex shrink-0 items-baseline gap-2">
+        <div className="flex shrink-0 items-baseline gap-box-xs">
           {label && <span className="eyebrow">{label}</span>}
           {icon && <span className="text-2xl leading-none">{icon}</span>}
           <Readout value={value} digits={digits} className="text-2xl" />

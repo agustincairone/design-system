@@ -64,7 +64,7 @@ export function LinkPhoto({ link, small, className }: { link: LinkItem; small?: 
       target="_blank"
       rel="noopener noreferrer"
       tabIndex={-1}
-      className={cn("relative flex flex-col items-center justify-center gap-box-xs overflow-hidden rounded-sm bg-raised", className)}
+      className={cn("relative flex flex-col items-center justify-center gap-box-xs overflow-hidden rounded-box-s bg-raised", className)}
     >
       {link.thumbnail && !failed ? (
         <img src={link.thumbnail} alt="" draggable={false} onError={() => setFailed(true)} className="absolute inset-0 block size-full object-cover" />
@@ -95,7 +95,7 @@ function OpenButton({ url, className }: { url: string; className?: string }) {
 function Actions({ onEdit, onDelete, open }: { onEdit?: () => void; onDelete?: () => void; open?: string }) {
   if (!onEdit && !onDelete && !open) return null
   return (
-    <div className="-my-1 -mr-1 flex shrink-0 items-center">
+    <div className="-my-box-2xs -mr-box-2xs flex shrink-0 items-center">
       {open && (
         <Button asChild variant="ghost" size="icon-sm" className="text-muted-foreground">
           <a href={open} target="_blank" rel="noopener noreferrer" aria-label="Abrir link">
@@ -119,7 +119,7 @@ function Actions({ onEdit, onDelete, open }: { onEdit?: () => void; onDelete?: (
 
 function Title({ link }: { link: LinkItem }) {
   return (
-    <div className="flex min-w-0 flex-1 items-center gap-1.5">
+    <div className="flex min-w-0 flex-1 items-center gap-box-xs">
       <SiteIcon url={link.url} className="size-3.5 shrink-0" />
       <p className="truncate text-sm leading-tight font-medium">{link.title || domainOf(link.url)}</p>
     </div>
@@ -130,8 +130,8 @@ function Title({ link }: { link: LinkItem }) {
 export function LinkCategory({ category, subcategory, inline }: { category?: string; subcategory?: string; inline?: boolean }) {
   if (!category) return null
   return (
-    <div className={cn("flex min-w-0 text-xs leading-tight", inline ? "items-center gap-1" : "flex-col gap-0.5")}>
-      <p className="flex min-w-0 items-center gap-1 font-medium">
+    <div className={cn("flex min-w-0 text-xs leading-tight", inline ? "items-center gap-box-2xs" : "flex-col gap-box-3xs")}>
+      <p className="flex min-w-0 items-center gap-box-2xs font-medium">
         <span aria-hidden className="text-brand-text">✱</span>
         <span className="truncate">{category}</span>
       </p>
@@ -142,7 +142,7 @@ export function LinkCategory({ category, subcategory, inline }: { category?: str
 
 export function LinkCard({ link, onEdit, onDelete, className }: { link: LinkItem; onEdit?: () => void; onDelete?: () => void; className?: string }) {
   return (
-    <div data-slot="link-card" className={cn("flex min-w-0 flex-col gap-2 rounded-box-s bg-tile p-box-s", className)}>
+    <div data-slot="link-card" className={cn("flex min-w-0 flex-col gap-box-xs rounded-box-s bg-tile p-box-s", className)}>
       <div className="relative">
         <LinkPhoto link={link} className="aspect-video w-full" />
         <OpenButton url={link.url} className="absolute top-box-xs right-box-xs" />
@@ -161,7 +161,7 @@ export function LinkCard({ link, onEdit, onDelete, className }: { link: LinkItem
 
 export function LinkRow({ link, onEdit, onDelete, className }: { link: LinkItem; onEdit?: () => void; onDelete?: () => void; className?: string }) {
   return (
-    <div data-slot="link-row" className={cn("flex min-w-0 items-stretch gap-3 rounded-box-s bg-tile p-box-s", className)}>
+    <div data-slot="link-row" className={cn("flex min-w-0 items-stretch gap-box-s rounded-box-s bg-tile p-box-s", className)}>
       <LinkPhoto link={link} small className="size-16 shrink-0" />
       <div className="flex min-w-0 flex-1 flex-col justify-between gap-box-2xs">
         <div className="flex items-center gap-box-xs">

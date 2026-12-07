@@ -18,8 +18,8 @@ export function RoundToggle({
   className?: string
 }) {
   return (
-    <div data-slot="round-toggle" className={cn("flex flex-col items-center gap-2", className)}>
-      <span className={cn("dot mb-0.5 transition-colors", on ? "bg-muted-foreground/30" : "bg-foreground")} />
+    <div data-slot="round-toggle" className={cn("flex flex-col items-center gap-box-xs", className)}>
+      <span className={cn("dot mb-box-3xs transition-colors", on ? "bg-muted-foreground/30" : "bg-foreground")} />
       <button
         type="button"
         aria-pressed={on}

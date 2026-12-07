@@ -54,7 +54,7 @@ export function Stepper({
           <Minus />
         </Button>
         {showValue && (
-          <span className="inline-flex h-7 min-w-12 items-center justify-center rounded-full bg-raised px-2 text-xs font-medium tabular-nums" aria-live="polite">
+          <span className="inline-flex h-7 min-w-12 items-center justify-center rounded-full bg-raised px-box-xs text-xs font-medium tabular-nums" aria-live="polite">
             {format(value)}
           </span>
         )}

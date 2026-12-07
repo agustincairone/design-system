@@ -60,7 +60,7 @@ export function BarFader({
   return (
     <div
       data-slot="bar-fader"
-      className={cn("flex flex-col items-center gap-2", className)}
+      className={cn("flex flex-col items-center gap-box-xs", className)}
       style={{ "--ctl": color ?? "var(--brand)" } as React.CSSProperties}
     >
       <div
@@ -72,7 +72,7 @@ export function BarFader({
         aria-valuenow={value}
         aria-disabled={off}
         className={cn(
-          "group/bar relative touch-none overflow-hidden rounded-xl bg-secondary in-data-[variant=inset]:bg-card outline-none select-none focus-visible:ring-4 focus-visible:ring-(--ctl)/30",
+          "group/bar relative touch-none overflow-hidden rounded-box-m bg-secondary in-data-[variant=inset]:bg-card outline-none select-none focus-visible:ring-4 focus-visible:ring-(--ctl)/30",
           off ? "cursor-not-allowed" : "cursor-ns-resize"
         )}
         style={{ width, height, ...((off || empty) && { backgroundImage: STRIPES }) }}
@@ -97,7 +97,7 @@ export function BarFader({
         {!off && !empty && (
           <div
             className={cn(
-              "absolute inset-x-0 bottom-0 rounded-xl transition-colors",
+              "absolute inset-x-0 bottom-0 rounded-box-m transition-colors",
               lit ? "bg-(--ctl)" : "bg-foreground group-hover/bar:bg-(--ctl)"
             )}
             style={{ height: `${n * 100}%` }}

@@ -25,13 +25,13 @@ export function StatCard({
   const body = (
     <>
       <div className="flex items-start justify-between gap-box-xs">
-        <span className="flex min-w-0 items-baseline gap-1">
+        <span className="flex min-w-0 items-baseline gap-box-2xs">
           <span className="live-number truncate text-2xl font-semibold">{value}</span>
           {unit && <span className="text-xs text-muted-foreground">{unit}</span>}
         </span>
-        {onInfo && <Info aria-hidden className="mt-1 size-4 shrink-0 text-muted-foreground" />}
+        {onInfo && <Info aria-hidden className="mt-box-2xs size-4 shrink-0 text-muted-foreground" />}
       </div>
-      <div className="mt-auto flex flex-col gap-1">
+      <div className="mt-auto flex flex-col gap-box-2xs">
         <div className="text-xs font-medium">{title}</div>
         {text && <div className="text-xs text-muted-foreground">{text}</div>}
       </div>

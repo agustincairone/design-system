@@ -24,7 +24,7 @@ export function ColorSwatches({
   className?: string
 }) {
   return (
-    <div data-slot="color-swatches" className={cn("flex gap-2 overflow-x-auto px-1 pt-1 pb-1.5 [scrollbar-width:none]", className)}>
+    <div data-slot="color-swatches" className={cn("flex gap-box-xs overflow-x-auto px-box-2xs pt-box-2xs pb-box-xs [scrollbar-width:none]", className)}>
       {colors.map((c) => {
         const sel = value.some((p) => p.hex === c.hex)
         const light = LIGHTS.includes(c.hex.toUpperCase())

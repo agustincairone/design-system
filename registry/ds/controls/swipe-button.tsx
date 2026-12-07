@@ -105,7 +105,7 @@ export function SwipeButton({ label, onConfirm, className }: { label: string; on
       onPointerCancel={onPointerUp}
       style={{ "--x": "0px" } as React.CSSProperties}
       className={cn(
-        "h-16 w-full cursor-grab touch-none rounded-full bg-brand p-1 text-sm font-medium select-none outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:cursor-grabbing",
+        "h-16 w-full cursor-grab touch-none rounded-full bg-brand p-box-2xs text-sm font-medium select-none outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:cursor-grabbing",
         className
       )}
     >

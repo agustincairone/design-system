@@ -39,7 +39,7 @@ export function FilePreview({
       {facts.length > 0 && (
         <dl className="grid grid-cols-2 gap-box-s sm:grid-cols-4">
           {facts.map((f, i) => (
-            <div key={i} className="flex min-w-0 flex-col gap-1">
+            <div key={i} className="flex min-w-0 flex-col gap-box-2xs">
               <dt className="text-xs text-muted-foreground">{f.label}</dt>
               <dd className="truncate text-sm font-medium">{f.value}</dd>
             </div>

@@ -40,7 +40,7 @@ export function ScaleSlider({
             aria-label="Qué es"
             aria-expanded={showInfo}
             onClick={() => setShowInfo((s) => !s)}
-            className="flex rounded-full p-0.5 text-brand-text outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+            className="flex rounded-full p-box-3xs text-brand-text outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
           >
             <Info className="size-3.5" />
           </button>
@@ -50,7 +50,7 @@ export function ScaleSlider({
       <div className="flex flex-col">
         <Slider value={[value]} min={min} max={max} step={1} onValueChange={(v) => onChange(v[0])} aria-label={typeof label === "string" ? label : undefined} />
         {/* una marquita por valor, alineadas con el centro del punto (que tiene 12px) */}
-        <div aria-hidden className="flex justify-between px-1.5">
+        <div aria-hidden className="flex justify-between px-box-xs">
           {Array.from({ length: max - min + 1 }, (_, i) => (
             <span key={i} className="h-1 w-px bg-input dark:bg-raised" />
           ))}

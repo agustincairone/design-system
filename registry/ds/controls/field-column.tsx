@@ -25,10 +25,10 @@ export function FieldColumn({
   children: React.ReactNode
 }) {
   return (
-    <div data-slot="field-column" title={hint} className={cn("flex h-full flex-col items-center gap-1", className)}>
+    <div data-slot="field-column" title={hint} className={cn("flex h-full flex-col items-center gap-box-2xs", className)}>
       <span className="eyebrow">{label}</span>
       <span className={cn("live-number font-mono text-sm font-semibold", off && "text-muted-foreground")}>{off ? offText : value}</span>
-      <div className={cn("my-1 flex min-h-0 flex-1 [&_[data-slot=field-slider]]:min-h-0", off && "pointer-events-none opacity-40")}>{children}</div>
+      <div className={cn("my-box-2xs flex min-h-0 flex-1 [&_[data-slot=field-slider]]:min-h-0", off && "pointer-events-none opacity-40")}>{children}</div>
       {buttons}
     </div>
   )

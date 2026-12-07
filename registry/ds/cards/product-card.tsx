@@ -103,7 +103,7 @@ export function ProductPhoto({ src, zoom = 1, small, bare, surface = "inset", mu
   const [failed, setFailed] = React.useState(false)
   React.useEffect(() => setFailed(false), [src])
   return (
-    <div className={cn(!bare && "relative rounded-sm", !bare && (surface === "white" ? "bg-white" : "bg-inset"), !bare && multiply && "dark:bg-white", "flex items-center justify-center overflow-hidden", className)}>
+    <div className={cn(!bare && "relative rounded-box-s", !bare && (surface === "white" ? "bg-white" : "bg-inset"), !bare && multiply && "dark:bg-white", "flex items-center justify-center overflow-hidden", className)}>
       {src && !failed ? (
         <img
           src={src}
@@ -143,7 +143,7 @@ const stop = (e: React.SyntheticEvent) => e.stopPropagation()
 
 function Actions({ item, onEdit, onDelete, links }: Handlers & { item: ProductItem; links?: boolean }) {
   return (
-    <div className="-my-1 -mr-1 flex shrink-0 items-center" onClick={stop} onKeyDown={stop}>
+    <div className="-my-box-2xs -mr-box-2xs flex shrink-0 items-center" onClick={stop} onKeyDown={stop}>
       {links && <IconLink href={productShopUrl(item)} label="Dónde comprarlo"><ShoppingBag className="size-3.5" /></IconLink>}
       {links && item.url && <IconLink href={item.url} label="Abrir link"><ExternalLink className="size-3.5" /></IconLink>}
       {onEdit && (
@@ -164,7 +164,7 @@ const titleOf = (item: ProductItem) => item.title || (item.url ? domainOf(item.u
 
 export function ProductCard({ item, onEdit, onDelete, onOpen, searchLabel = "Dónde comprarlo", className }: Handlers & { item: ProductItem; searchLabel?: string; className?: string }) {
   return (
-    <div data-slot="product-card" {...openable(onOpen)} className={cn("flex min-w-0 flex-col gap-2 rounded-box-s bg-inset p-box-xs", onOpen && "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}>
+    <div data-slot="product-card" {...openable(onOpen)} className={cn("flex min-w-0 flex-col gap-box-xs rounded-box-s bg-inset p-box-xs", onOpen && "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}>
       <div className="relative">
         <ProductPhoto src={item.image} zoom={item.zoom} surface="white" className="aspect-square w-full" />
         {item.url && (
@@ -192,7 +192,7 @@ export function ProductCard({ item, onEdit, onDelete, onOpen, searchLabel = "Dó
 
 export function ProductRow({ item, onEdit, onDelete, onOpen, className }: Handlers & { item: ProductItem; className?: string }) {
   return (
-    <div data-slot="product-row" {...openable(onOpen)} className={cn("flex min-w-0 items-stretch gap-3 rounded-box-s bg-inset p-box-s", onOpen && "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}>
+    <div data-slot="product-row" {...openable(onOpen)} className={cn("flex min-w-0 items-stretch gap-box-s rounded-box-s bg-inset p-box-s", onOpen && "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}>
       <ProductPhoto src={item.image} zoom={item.zoom} small surface="white" className="size-16 shrink-0" />
       <div className="flex min-w-0 flex-1 flex-col justify-between gap-box-2xs">
         <div className="flex items-center gap-box-xs">

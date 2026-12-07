@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
 // Para mostrar un puntaje: 14px (en las fichas) o 16px (en el detalle)
 function Stars({ value, max = 5, size = "sm", className }: { value: number; max?: number; size?: "sm" | "md"; className?: string }) {
   return (
-    <span role="img" aria-label={`${value} de ${max} estrellas`} className={cn("inline-flex shrink-0 gap-0.5", className)}>
+    <span role="img" aria-label={`${value} de ${max} estrellas`} className={cn("inline-flex shrink-0 gap-box-3xs", className)}>
       {Array.from({ length: max }, (_, i) => (
         <Star
           key={i}
@@ -39,7 +39,7 @@ function StarRating({ value, onChange, max = 5, className }: { value: number; on
             aria-label={n === 1 ? "1 estrella" : `${n} estrellas`}
             onMouseEnter={() => setHover(n)}
             onClick={() => onChange(n)}
-            className="rounded-full px-[3px] py-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="rounded-full px-box-3xs py-box-2xs outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <Star strokeWidth={1.5} className={cn("size-7 transition-colors", n <= shown ? "fill-current text-brand-text" : "text-muted-foreground")} />
           </button>

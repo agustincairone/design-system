@@ -24,13 +24,13 @@ export function LevelMeter({
       data-slot="level-meter"
       data-segments={segments}
       aria-hidden="true"
-      className={cn("relative flex flex-col gap-[3px] [contain:layout_paint]", fill ? "h-full" : "p-0.5", className)}
+      className={cn("relative flex flex-col gap-box-3xs [contain:layout_paint]", fill ? "h-full" : "p-box-3xs", className)}
     >
       {Array.from({ length: segments }, (_, i) => (
         <span
           key={i}
           className={cn(
-            fill ? "w-2 flex-1 rounded-[2px]" : "h-[7px] w-2 rounded-[2px]",
+            fill ? "w-2 flex-1 rounded-bar" : "h-[7px] w-2 rounded-bar",
             i < 2 ? "bg-destructive" : i < 4 ? "bg-warning" : "bg-success"
           )}
         />

@@ -106,7 +106,7 @@ export function Tuner({
           )}
         />
         {isMajor && (
-          <div className="mt-1.5 -translate-x-1/2 font-mono text-xs text-muted-foreground">
+          <div className="mt-box-xs -translate-x-1/2 font-mono text-xs text-muted-foreground">
             {Number(v.toFixed(decimals))}
           </div>
         )}
@@ -118,15 +118,15 @@ export function Tuner({
     <div
       data-slot="tuner"
       className={cn(
-        "flex w-full flex-col items-center gap-1 select-none",
+        "flex w-full flex-col items-center gap-box-2xs select-none",
         className
       )}
       style={{ "--ctl": color ?? "var(--brand)" } as React.CSSProperties}
     >
       {/* número + texto: si el sintonizador tiene alto de sobra (flex-1), quedan centrados
           en ese espacio y la regla queda abajo */}
-      <div className="flex w-full flex-1 flex-col items-center justify-center gap-1">
-        <div className="flex w-full items-center justify-center gap-2">
+      <div className="flex w-full flex-1 flex-col items-center justify-center gap-box-2xs">
+        <div className="flex w-full items-center justify-center gap-box-xs">
           {stepper && (
             <Button
               size="icon"
@@ -141,7 +141,7 @@ export function Tuner({
           )}
           <div
             className={cn(
-              "flex-1 text-center text-6xl leading-none font-light live-number tracking-tighter",
+              "flex-1 text-center text-5xl leading-none font-light live-number tracking-tighter",
               numberClassName
             )}
           >
@@ -180,7 +180,7 @@ export function Tuner({
         aria-valuemin={min}
         aria-valuemax={max}
         aria-valuenow={value}
-        className="relative mt-3 h-14 w-full cursor-ew-resize touch-none overflow-hidden rounded-md [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)] outline-none focus-visible:bg-accent"
+        className="relative mt-box-s h-14 w-full cursor-ew-resize touch-none overflow-hidden rounded-box-s [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)] outline-none focus-visible:bg-accent"
         {...drag}
         onWheel={(e) => {
           const d =
@@ -199,7 +199,7 @@ export function Tuner({
         {ticks}
         <div className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 rounded-full bg-(--ctl)" />
       </div>
-      {children && <div className="mt-2 flex justify-center">{children}</div>}
+      {children && <div className="mt-box-xs flex justify-center">{children}</div>}
     </div>
   )
 }

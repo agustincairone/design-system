@@ -45,13 +45,13 @@ const buttonVariants = cva(
       },
       size: {
         default:
-          "h-10 gap-1.5 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
-        sm: "h-8 gap-1 rounded-full px-3 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
+          "h-10 gap-box-xs px-box-m has-data-[icon=inline-end]:pr-box-s has-data-[icon=inline-start]:pl-box-s",
+        sm: "h-8 gap-box-2xs rounded-full px-box-s text-xs in-data-[slot=button-group]:rounded-box-m has-data-[icon=inline-end]:pr-box-xs has-data-[icon=inline-start]:pl-box-xs [&_svg:not([class*='size-'])]:size-3",
         icon: "size-10",
         "icon-xs":
-          "size-6 rounded-full in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
+          "size-6 rounded-full in-data-[slot=button-group]:rounded-box-m [&_svg:not([class*='size-'])]:size-3",
         "icon-sm":
-          "size-7 rounded-full in-data-[slot=button-group]:rounded-lg",
+          "size-7 rounded-full in-data-[slot=button-group]:rounded-box-m",
       },
     },
     defaultVariants: {
