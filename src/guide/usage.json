@@ -1,7 +1,7 @@
 {
   "apps": {
     "pay": {
-      "version": "v0.68.0",
+      "version": "v0.70.1",
       "pieces": [
         "cards/profile-card",
         "controls/bottom-nav",
@@ -30,7 +30,7 @@
       ]
     },
     "outfit": {
-      "version": "v0.68.0",
+      "version": "v0.70.1",
       "pieces": [
         "cards/item-card",
         "cards/profile-card",
@@ -55,7 +55,7 @@
       ]
     },
     "wine": {
-      "version": "v0.68.0",
+      "version": "v0.70.1",
       "pieces": [
         "cards/item-card",
         "cards/profile-card",
@@ -83,7 +83,7 @@
       ]
     },
     "loop": {
-      "version": "v0.68.0",
+      "version": "v0.70.1",
       "pieces": [
         "audio/audio-panel",
         "audio/bar-fader",
@@ -109,7 +109,7 @@
       ]
     },
     "bookmarks": {
-      "version": "v0.68.0",
+      "version": "v0.70.1",
       "pieces": [
         "cards/link-card",
         "cards/profile-card",
@@ -134,7 +134,7 @@
       ]
     },
     "no-coke": {
-      "version": "v0.68.0",
+      "version": "v0.70.1",
       "pieces": [
         "cards/profile-card",
         "cards/stat-card",
@@ -159,7 +159,7 @@
       ]
     },
     "gesture": {
-      "version": "v0.68.0",
+      "version": "v0.70.1",
       "pieces": [
         "cards/stat-card",
         "theme-provider",
@@ -176,7 +176,7 @@
       ]
     },
     "wishlist": {
-      "version": "v0.68.0",
+      "version": "v0.70.1",
       "pieces": [
         "cards/link-card",
         "cards/product-card",
@@ -206,10 +206,10 @@
       ]
     },
     "mood": {
-      "version": "v0.69.0",
+      "version": "v0.70.1",
       "pieces": [
+        "cards/info-card",
         "cards/profile-card",
-        "cards/stat-card",
         "controls/bottom-nav",
         "controls/editable-list",
         "controls/segmented",
@@ -241,6 +241,7 @@
     "audio/speaker-grille",
     "audio/tuner",
     "audio/xy-pad",
+    "cards/info-card",
     "cards/item-card",
     "cards/link-card",
     "cards/product-card",
@@ -314,6 +315,7 @@
     ],
     "ui/button": [
       "audio/tuner",
+      "cards/info-card",
       "cards/link-card",
       "cards/product-card",
       "cards/share-link-card",
