@@ -1,7 +1,7 @@
 {
   "apps": {
     "pay": {
-      "version": "v0.71.0",
+      "version": "v0.72.0",
       "pieces": [
         "cards/profile-card",
         "controls/bottom-nav",
@@ -22,6 +22,7 @@
         "ui/floating-button",
         "ui/input",
         "ui/label",
+        "ui/loading",
         "ui/login-screen",
         "ui/roll-number",
         "ui/select",
@@ -30,7 +31,7 @@
       ]
     },
     "outfit": {
-      "version": "v0.71.0",
+      "version": "v0.72.0",
       "pieces": [
         "cards/item-card",
         "cards/profile-card",
@@ -55,7 +56,7 @@
       ]
     },
     "wine": {
-      "version": "v0.71.0",
+      "version": "v0.72.0",
       "pieces": [
         "cards/item-card",
         "cards/profile-card",
@@ -72,6 +73,7 @@
         "ui/empty-state",
         "ui/field-label",
         "ui/input",
+        "ui/loading",
         "ui/login-screen",
         "ui/search-input",
         "ui/select",
@@ -83,7 +85,7 @@
       ]
     },
     "loop": {
-      "version": "v0.71.0",
+      "version": "v0.72.0",
       "pieces": [
         "audio/audio-panel",
         "audio/bar-fader",
@@ -109,7 +111,7 @@
       ]
     },
     "bookmarks": {
-      "version": "v0.71.0",
+      "version": "v0.72.0",
       "pieces": [
         "cards/link-card",
         "cards/profile-card",
@@ -134,7 +136,7 @@
       ]
     },
     "no-coke": {
-      "version": "v0.71.0",
+      "version": "v0.72.0",
       "pieces": [
         "cards/profile-card",
         "cards/stat-card",
@@ -159,7 +161,7 @@
       ]
     },
     "gesture": {
-      "version": "v0.71.0",
+      "version": "v0.72.0",
       "pieces": [
         "cards/stat-card",
         "theme-provider",
@@ -176,7 +178,7 @@
       ]
     },
     "wishlist": {
-      "version": "v0.71.0",
+      "version": "v0.72.0",
       "pieces": [
         "cards/link-card",
         "cards/product-card",
@@ -206,7 +208,7 @@
       ]
     },
     "mood": {
-      "version": "v0.71.0",
+      "version": "v0.72.0",
       "pieces": [
         "cards/info-card",
         "cards/profile-card",
@@ -287,6 +289,7 @@
     "ui/input",
     "ui/label",
     "ui/line-input",
+    "ui/loading",
     "ui/login-screen",
     "ui/progress",
     "ui/roll-number",
