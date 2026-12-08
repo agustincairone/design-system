@@ -32,7 +32,7 @@ export function StatCard({
         {onInfo && <Info aria-hidden className="mt-box-2xs size-4 shrink-0 text-muted-foreground" />}
       </div>
       <div className="mt-auto flex flex-col gap-box-2xs">
-        <div className="text-xs font-medium">{title}</div>
+        <div className="text-sm font-medium">{title}</div>
         {text && <div className="text-xs text-muted-foreground">{text}</div>}
       </div>
     </>
