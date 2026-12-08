@@ -1270,6 +1270,22 @@
       ]
     },
     {
+      "name": "loading",
+      "type": "registry:ui",
+      "title": "loading",
+      "description": "Mientras se trae algo adentro de una pantalla: el círculo que gira de la pantalla de carga, centrado, sin texto.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/loading.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/loading.tsx"
+        }
+      ]
+    },
+    {
       "name": "link-card",
       "type": "registry:component",
       "title": "link-card",

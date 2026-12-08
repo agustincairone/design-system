@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "loading",
+  "title": "loading",
+  "description": "Mientras se trae algo adentro de una pantalla: el círculo que gira de la pantalla de carga, centrado, sin texto.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ds/ui/loading.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\n// Mientras se trae algo adentro de una pantalla (ej: los gastos de un grupo): el mismo círculo que gira de la\n// pantalla de carga, centrado y con aire, sin texto (\"Cargando...\" no se muestra nunca). Aparece recién a los\n// 0,3 s, así si llega rápido no parpadea. Para cuando abre la app, la pantalla de carga (splash).\nexport function Loading({ className, label = \"Cargando\" }: { className?: string; label?: string }) {\n  return (\n    <div data-slot=\"loading\" role=\"status\" aria-label={label}\n      className={cn(\"flex items-center justify-center py-section opacity-0 animate-[ds-loading-in_.3s_.3s_forwards]\", className)}>\n      <span className=\"size-6 animate-spin rounded-full border-2 border-input border-t-muted-foreground motion-reduce:animate-[spin_2.4s_linear_infinite]\" />\n    </div>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/loading.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

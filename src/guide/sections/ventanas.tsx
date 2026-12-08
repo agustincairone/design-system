@@ -7,6 +7,7 @@ import { BottomSheet, ConfirmSheet, StepHeader } from "@/components/ui/bottom-sh
 import { Button } from "@/components/ui/button"
 import { FloatAccordion } from "@/components/ui/float-accordion"
 import { SplashPreview } from "@/components/ui/splash"
+import { Loading } from "@/components/ui/loading"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { Demo, Section } from "@/guide/layout"
 import { EmptyDemo, MoreSheetsDemo, SheetsDemo } from "@/guide/guide-demos"
@@ -82,6 +83,9 @@ export function VentanasSection() {
         </Demo>
         <Demo uses={["ui/splash"]} label="Pantalla de carga al abrir la app: el fondo de la página y, centrados a 16px uno del otro, un círculo que gira, el nombre de la app y su nombre en japonés con el color de la app. Aparece a los 0,3 s y se va con un fundido. Probala en claro y en oscuro y con el color de cada app">
           <SplashPreview name="Pay" jp="ペイ — 家計簿" className="border border-input" />
+        </Demo>
+        <Demo uses={["ui/loading"]} label="Cargando adentro de una pantalla: el mismo círculo que gira, centrado y sin texto (nunca se muestra Cargando...). Aparece a los 0,3 s">
+          <Loading className="w-full" />
         </Demo>
         <Demo uses={["ui/float-accordion"]} label="Acordeón flotante: tocalo y crece hacia arriba sobre la página">
           <div className="w-full max-w-md">

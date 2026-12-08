@@ -291,3 +291,6 @@
     line-height: 1.2;
     letter-spacing: -0.03em;
 }
+
+/* Loading: aparece recién a los 0,3 s, así si llega rápido no parpadea */
+@keyframes ds-loading-in { to { opacity: 1; } }
