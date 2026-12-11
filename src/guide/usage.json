@@ -1,7 +1,7 @@
 {
   "apps": {
     "pay": {
-      "version": "v0.72.0",
+      "version": "v0.73.0",
       "pieces": [
         "cards/profile-card",
         "controls/bottom-nav",
@@ -31,7 +31,7 @@
       ]
     },
     "outfit": {
-      "version": "v0.72.0",
+      "version": "v0.73.0",
       "pieces": [
         "cards/item-card",
         "cards/profile-card",
@@ -56,7 +56,7 @@
       ]
     },
     "wine": {
-      "version": "v0.72.0",
+      "version": "v0.73.0",
       "pieces": [
         "cards/item-card",
         "cards/profile-card",
@@ -85,7 +85,7 @@
       ]
     },
     "loop": {
-      "version": "v0.72.0",
+      "version": "v0.73.0",
       "pieces": [
         "audio/audio-panel",
         "audio/bar-fader",
@@ -111,7 +111,7 @@
       ]
     },
     "bookmarks": {
-      "version": "v0.72.0",
+      "version": "v0.73.0",
       "pieces": [
         "cards/link-card",
         "cards/profile-card",
@@ -136,7 +136,7 @@
       ]
     },
     "no-coke": {
-      "version": "v0.72.0",
+      "version": "v0.73.0",
       "pieces": [
         "cards/profile-card",
         "cards/stat-card",
@@ -161,7 +161,7 @@
       ]
     },
     "gesture": {
-      "version": "v0.72.0",
+      "version": "v0.73.0",
       "pieces": [
         "cards/stat-card",
         "theme-provider",
@@ -178,7 +178,7 @@
       ]
     },
     "wishlist": {
-      "version": "v0.72.0",
+      "version": "v0.73.0",
       "pieces": [
         "cards/link-card",
         "cards/product-card",
@@ -208,13 +208,15 @@
       ]
     },
     "mood": {
-      "version": "v0.72.0",
+      "version": "v0.73.0",
       "pieces": [
         "cards/info-card",
         "cards/profile-card",
         "controls/bottom-nav",
+        "controls/date-strip",
         "controls/editable-list",
         "controls/segmented",
+        "controls/stepper",
         "theme-provider",
         "theme-toggle",
         "ui/app-hero",
@@ -223,6 +225,7 @@
         "ui/button",
         "ui/chip",
         "ui/empty-state",
+        "ui/field-label",
         "ui/login-screen",
         "ui/sonner",
         "ui/splash",
