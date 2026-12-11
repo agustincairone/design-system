@@ -97,11 +97,13 @@
     --radius-bar: 4px;
     /* Ancho del contenido angosto de las pantallas especiales (login, unirse a un grupo, micrófono) */
     --container-narrow: 320px;
-    /* Escala de espacios: 2 · 4 · 8 · 12 · 16 · 20 · 24 · 40 (box-3xs · box-2xs · box-xs · box-s · box-m · box-l · box-xl · box-2xl), más 40 entre bloques (section).
-       El de 2px es sólo para lo muy fino: grillas de puntitos, separaciones entre pedazos de una barra, el borde de adentro de un control. */
+    /* Escala de espacios: 2 · 4 · 8 · 10 · 12 · 16 · 20 · 24 · 40 (box-3xs · box-2xs · box-xs · box-xs-plus · box-s · box-m · box-l · box-xl · box-2xl), más 40 entre bloques (section).
+       El de 2px es sólo para lo muy fino: grillas de puntitos, separaciones entre pedazos de una barra, el borde de adentro de un control.
+       El de 10px es sólo para el relleno a los costados de las etiquetas (Badge). */
     --spacing-box-3xs: 2px;
     --spacing-box-2xs: 4px;
     --spacing-box-xs: 8px;
+    --spacing-box-xs-plus: 10px;
     --spacing-box-s: 12px;
     --spacing-box-m: 16px;
     --spacing-box-l: 20px;
