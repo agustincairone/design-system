@@ -70,7 +70,7 @@ export const APPS: AppInfo[] = [
   },
   {
     id: "mood",
-    name: "mood",
+    name: "moments",
     brand: "mood",
     url: "https://mood-tracker-one-gules.vercel.app",
     pending: [],
