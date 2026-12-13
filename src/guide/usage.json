@@ -1,7 +1,7 @@
 {
   "apps": {
     "pay": {
-      "version": "v0.73.0",
+      "version": "v0.74.0",
       "pieces": [
         "cards/profile-card",
         "controls/bottom-nav",
@@ -31,7 +31,7 @@
       ]
     },
     "outfit": {
-      "version": "v0.73.0",
+      "version": "v0.74.0",
       "pieces": [
         "cards/item-card",
         "cards/profile-card",
@@ -56,7 +56,7 @@
       ]
     },
     "wine": {
-      "version": "v0.73.0",
+      "version": "v0.74.0",
       "pieces": [
         "cards/item-card",
         "cards/profile-card",
@@ -85,7 +85,7 @@
       ]
     },
     "loop": {
-      "version": "v0.73.0",
+      "version": "v0.74.0",
       "pieces": [
         "audio/audio-panel",
         "audio/bar-fader",
@@ -111,7 +111,7 @@
       ]
     },
     "bookmarks": {
-      "version": "v0.73.0",
+      "version": "v0.74.0",
       "pieces": [
         "cards/link-card",
         "cards/profile-card",
@@ -136,7 +136,7 @@
       ]
     },
     "no-coke": {
-      "version": "v0.73.0",
+      "version": "v0.74.0",
       "pieces": [
         "cards/profile-card",
         "cards/stat-card",
@@ -161,7 +161,7 @@
       ]
     },
     "gesture": {
-      "version": "v0.73.0",
+      "version": "v0.74.0",
       "pieces": [
         "cards/stat-card",
         "theme-provider",
@@ -178,7 +178,7 @@
       ]
     },
     "wishlist": {
-      "version": "v0.73.0",
+      "version": "v0.74.0",
       "pieces": [
         "cards/link-card",
         "cards/product-card",
@@ -208,13 +208,13 @@
       ]
     },
     "mood": {
-      "version": "v0.73.0",
+      "version": "v0.74.0",
       "pieces": [
         "cards/info-card",
         "cards/profile-card",
         "controls/bottom-nav",
-        "controls/date-strip",
         "controls/editable-list",
+        "controls/option-tile",
         "controls/segmented",
         "controls/stepper",
         "theme-provider",
@@ -224,11 +224,14 @@
         "ui/bottom-sheet",
         "ui/button",
         "ui/chip",
+        "ui/dot-list",
         "ui/empty-state",
-        "ui/field-label",
         "ui/login-screen",
+        "ui/pager-title",
+        "ui/scroll-fade",
         "ui/sonner",
         "ui/splash",
+        "ui/step-panel",
         "ui/textarea"
       ]
     }
@@ -263,6 +266,7 @@
     "controls/field-slider",
     "controls/icon-tile",
     "controls/number-slider",
+    "controls/option-tile",
     "controls/scale-slider",
     "controls/segmented",
     "controls/split-slider",
@@ -279,6 +283,7 @@
     "ui/button",
     "ui/checkbox",
     "ui/chip",
+    "ui/dot-list",
     "ui/drop-zone",
     "ui/dropdown-menu",
     "ui/empty-state",
@@ -294,6 +299,7 @@
     "ui/line-input",
     "ui/loading",
     "ui/login-screen",
+    "ui/pager-title",
     "ui/progress",
     "ui/roll-number",
     "ui/scroll-fade",
@@ -303,6 +309,7 @@
     "ui/sonner",
     "ui/splash",
     "ui/stars",
+    "ui/step-panel",
     "ui/suggest-input",
     "ui/textarea",
     "ui/toggle",
@@ -335,13 +342,15 @@
       "ui/floating-button",
       "ui/image-paste-box",
       "ui/login-screen",
+      "ui/pager-title",
       "ui/search-input"
     ],
     "cards/link-card": [
       "cards/product-card"
     ],
     "ui/bottom-sheet": [
-      "controls/editable-list"
+      "controls/editable-list",
+      "ui/step-panel"
     ],
     "theme-provider": [
       "theme-toggle",
