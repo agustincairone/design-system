@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pager-title",
+  "title": "pager-title",
+  "description": "Título con flechas sin círculo para pasar al anterior o al siguiente, para el encabezado de una hoja (mood).",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/ds/ui/pager-title.tsx",
+      "content": "import * as React from \"react\"\nimport { ChevronLeft, ChevronRight } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/components/ui/button\"\n\n// Un título con una flechita a cada lado (sin círculo) para pasar al anterior y al siguiente (de mood: el día\n// abierto en \"¿Cómo viene tu año?\", por si tocaste el de al lado). Va como `title` de una hoja, así entra al lado de\n// los botones: por eso las flechas son chicas y el texto, de 16px. Sin `onNext` (o con `nextDisabled`), la de la\n// derecha queda apagada (ej: después de hoy).\nexport function PagerTitle({\n  children,\n  onPrev,\n  onNext,\n  prevDisabled,\n  nextDisabled,\n  prevLabel = \"Anterior\",\n  nextLabel = \"Siguiente\",\n  title,\n  className,\n}: {\n  children: React.ReactNode\n  onPrev?: () => void\n  onNext?: () => void\n  prevDisabled?: boolean\n  nextDisabled?: boolean\n  prevLabel?: string\n  nextLabel?: string\n  title?: string\n  className?: string\n}) {\n  return (\n    <span data-slot=\"pager-title\" className={cn(\"flex items-center gap-box-3xs\", className)}>\n      <Button variant=\"ghost\" size=\"icon-xs\" className=\"size-4\" aria-label={prevLabel} disabled={prevDisabled || !onPrev} onClick={onPrev}>\n        <ChevronLeft className=\"size-4\" />\n      </Button>\n      <span className=\"truncate text-base tabular-nums\" title={title}>{children}</span>\n      <Button variant=\"ghost\" size=\"icon-xs\" className=\"size-4\" aria-label={nextLabel} disabled={nextDisabled || !onNext} onClick={onNext}>\n        <ChevronRight className=\"size-4\" />\n      </Button>\n    </span>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/pager-title.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

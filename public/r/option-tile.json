@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "option-tile",
+  "title": "option-tile",
+  "description": "Ficha grande de una opción para los pasos de una carga: en mosaico o una por fila, con ícono y frase (mood).",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ds/controls/option-tile.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n// Botón grande de una opción, para los pasos de una carga (de mood: \"¿Qué sentís?\", \"¿Cuándo fue?\"): gris, con el\n// nombre abajo a la izquierda y el ícono arriba a la derecha; con `hint`, una frase corta en gris debajo del nombre.\n// Llena su lugar: ponelos en una grilla y la grilla decide la forma. En mosaico (grid-cols-3 o grid-cols-2) o en\n// lista, una por fila a todo el ancho (cuando son pocas y llevan `hint`, ej: \"¿Qué tan fuerte?\"); en los dos casos\n// con gap-box-2xs. Elegida se pinta del color de la app o de `color` (con el texto en `ink`).\n// Sin `icon` es una fila simple y lo de adentro va como venga (ej: el puntaje con su carita y su número).\nexport function OptionTile({\n  selected,\n  icon: Icon,\n  hint,\n  color,\n  ink = \"white\",\n  children,\n  className,\n  style,\n  ...props\n}: {\n  selected?: boolean\n  icon?: React.ComponentType<{ className?: string; strokeWidth?: number; \"aria-hidden\"?: boolean }>\n  hint?: React.ReactNode\n  color?: string\n  ink?: string\n  children: React.ReactNode\n} & Omit<React.ComponentProps<\"button\">, \"children\">) {\n  const painted = selected && color ? { background: color, color: ink } : undefined\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"option-tile\"\n      aria-pressed={!!selected}\n      style={{ ...style, ...painted }}\n      className={cn(\n        \"relative flex rounded-box-s text-left transition-colors outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98]\",\n        Icon ? \"flex-col items-start justify-end gap-box-3xs p-box-s pt-box-xl\" : \"items-center px-box-s py-box-xs text-sm font-medium\",\n        selected ? (color ? \"\" : \"bg-brand text-brand-foreground\") : \"bg-inset text-foreground hover:bg-card-hover\",\n        className\n      )}\n      {...props}\n    >\n      {Icon && <Icon aria-hidden className={cn(\"absolute top-box-s right-box-s size-5\", !selected && \"text-muted-foreground\")} strokeWidth={1.75} />}\n      {Icon ? <span className=\"max-w-full text-sm leading-tight font-medium break-words hyphens-auto\">{children}</span> : children}\n      {hint && <span className={cn(\"text-xs font-normal\", selected ? \"opacity-80\" : \"text-muted-foreground\")}>{hint}</span>}\n    </button>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/controls/option-tile.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

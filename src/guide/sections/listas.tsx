@@ -11,6 +11,8 @@ import { EditableListDemo, EditListSheetDemo, LinkCardsDemo } from "@/guide/link
 import { EditRowsDemo, ProductCardsDemo, ProductDetailDemo, ProfileDemo, ShareLinkDemo } from "@/guide/wishlist-demos"
 import { StatCardsDemo } from "@/guide/no-coke-demos"
 import { InfoCard } from "@/components/cards/info-card"
+import { DotList } from "@/components/ui/dot-list"
+import { Briefcase, Newspaper, Users } from "lucide-react"
 import { IconListDemo } from "@/guide/gesture-demos"
 
 // Filas que se abren (ej: gastos por mes en Análisis de pay)
@@ -115,8 +117,11 @@ export function ListasSection() {
         <Demo uses={["cards/stat-card"]} label="Fichas de un dato (de no-coke): el número con su unidad arriba a la izquierda; qué es y a cuánto equivale abajo a la izquierda, con el espacio libre en el medio. Con explicación, toda la ficha se toca y lleva la (i)">
           <StatCardsDemo />
         </Demo>
-        <Demo uses={["cards/info-card"]} label="Caja con título y explicación (de mood): el título arriba a la izquierda y la (i) a la derecha, que abre la explicación; abajo una línea gris opcional y lo que lleve (un gráfico). La caja no se toca entera, solo la (i)">
+        <Demo uses={["cards/info-card"]} label="Caja con título y explicación (de mood): el título arriba a la izquierda (con count, el número entre paréntesis en gris) y la (i) a la derecha, que abre la explicación; abajo una línea gris opcional, lo que lleve (un gráfico) y, con insight, lo que se lee del gráfico en una caja gris al final. La caja no se toca entera, solo la (i)">
           <InfoCardDemo />
+        </Demo>
+        <Demo uses={["ui/dot-list"]} label="Lista de puntitos (de mood): el nombre con su ícono, un puntito por cada vez y el porcentaje en semibold con la cantidad en gris. Las filas con flechita se abren y muestran abajo, en gris, con qué vinieron juntas (+ Plata). Se abre una a la vez">
+          <DotListDemo />
         </Demo>
         <Demo uses={["ui/stars", "ui/chip"]} label="Estrellas (14px en las fichas, 16px en el detalle) y datos con puntaje: sólo muestran, no se tocan">
           <ScoresDemo />
@@ -150,9 +155,24 @@ function InfoCardDemo() {
       <InfoCard title="¿Cómo te sentís en la semana?" text="Los lunes suelen ser tus peores días." onInfo={() => {}}>
         <div className="h-16 rounded-box-s bg-inset" />
       </InfoCard>
+      <InfoCard title="Tus momentos" count={230} insight="Diciembre viene mejor que noviembre (3,5 contra 3,3)." onInfo={() => {}}>
+        <div className="h-16 rounded-box-s bg-inset" />
+      </InfoCard>
       <InfoCard title="Sin explicación">
         <div className="h-10 rounded-box-s bg-inset" />
       </InfoCard>
+    </div>
+  )
+}
+
+function DotListDemo() {
+  return (
+    <div className="w-full max-w-md rounded-box-l bg-card p-box-l">
+      <DotList total={20} items={[
+        { label: "Trabajo", icon: Briefcase, n: 9, sub: [{ label: "Plata", n: 4 }, { label: "Amigos", icon: Users, n: 2 }] },
+        { label: "Noticias", icon: Newspaper, n: 5 },
+        { label: "Amigos", icon: Users, n: 3 },
+      ]} />
     </div>
   )
 }

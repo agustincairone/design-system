@@ -1530,6 +1530,78 @@
           "target": "components/ui/login-screen.tsx"
         }
       ]
+    },
+    {
+      "name": "dot-list",
+      "type": "registry:ui",
+      "title": "dot-list",
+      "description": "Lista de puntitos con porcentaje y cantidad; filas que se abren para ver con qué vinieron juntas (mood).",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/dot-list.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dot-list.tsx"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "pager-title",
+      "type": "registry:ui",
+      "title": "pager-title",
+      "description": "Título con flechas sin círculo para pasar al anterior o al siguiente, para el encabezado de una hoja (mood).",
+      "registryDependencies": [
+        "utils",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/pager-title.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pager-title.tsx"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "option-tile",
+      "type": "registry:component",
+      "title": "option-tile",
+      "description": "Ficha grande de una opción para los pasos de una carga: en mosaico o una por fila, con ícono y frase (mood).",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/controls/option-tile.tsx",
+          "type": "registry:component",
+          "target": "components/controls/option-tile.tsx"
+        }
+      ]
+    },
+    {
+      "name": "step-panel",
+      "type": "registry:ui",
+      "title": "step-panel",
+      "description": "Los pasos de una carga en una caja de la página o en una hoja ahí mismo, con el mismo encabezado (mood).",
+      "registryDependencies": [
+        "utils",
+        "bottom-sheet"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/step-panel.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/step-panel.tsx"
+        }
+      ]
     }
   ]
 }

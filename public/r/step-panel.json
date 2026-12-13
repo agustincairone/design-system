@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "step-panel",
+  "title": "step-panel",
+  "description": "Los pasos de una carga en una caja de la página o en una hoja ahí mismo, con el mismo encabezado (mood).",
+  "registryDependencies": [
+    "utils",
+    "bottom-sheet"
+  ],
+  "files": [
+    {
+      "path": "registry/ds/ui/step-panel.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { BottomSheet, StepHeader } from \"@/components/ui/bottom-sheet\"\n\n// Los pasos de una carga (de mood: cargar un momento), en una caja de la página o en una hoja, con el mismo\n// encabezado (volver, título, \"Paso 2/6\", `action` y la cruz). En la página (como la carga del inicio de mood o de\n// outfit) ocupa el alto que le dejen; con `sheet`, se abre en una hoja ahí mismo, sin cambiar de pantalla (ej:\n// cargar algo de un día viejo desde el calendario) y al terminar se vuelve a donde estabas.\n// Adentro: la zona que se desplaza (flex-1) y los botones abajo. Cerrar (la cruz, tocar afuera o deslizar) llama a\n// `onClose`: ahí la app decide (ej: preguntar si querés cancelar la carga).\nexport function StepPanel({\n  sheet,\n  title,\n  onBack,\n  step,\n  action,\n  onClose,\n  children,\n  className,\n}: {\n  sheet?: boolean\n  title: React.ReactNode\n  onBack?: () => void\n  step?: { current: number; total: number }\n  action?: React.ReactNode\n  onClose: () => void\n  children: React.ReactNode\n  className?: string\n}) {\n  if (sheet) {\n    return (\n      <BottomSheet open onOpenChange={(o) => !o && onClose()} title={title} onBack={onBack} step={step} action={action}>\n        <div data-slot=\"step-panel\" className={cn(\"flex h-[min(34rem,calc(100dvh-12rem))] flex-col gap-box-m\", className)}>{children}</div>\n      </BottomSheet>\n    )\n  }\n  return (\n    <div data-slot=\"step-panel\" className={cn(\"flex min-h-[26rem] flex-1 flex-col gap-box-m rounded-box-l bg-card p-box-l\", className)}>\n      <StepHeader title={title} onBack={onBack} step={step} action={action} onClose={onClose} />\n      {children}\n    </div>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/step-panel.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}
