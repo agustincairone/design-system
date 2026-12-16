@@ -56,6 +56,19 @@ function SelectTrigger({
   )
 }
 
+// Al desplazar la lista, si la opción con foco (al abrir, la elegida) queda fuera de la vista, se le saca
+// el foco. Si no, cuando aparece la flechita de "hay más arriba" Radix vuelve a mostrar esa opción y la
+// lista salta al principio (pasaba al bajar con el dedo en el celular). Con teclado no cambia nada: la
+// opción con foco siempre está a la vista.
+function releaseHiddenFocus(event: React.UIEvent<HTMLDivElement>) {
+  const viewport = event.currentTarget
+  const focused = document.activeElement
+  if (!(focused instanceof HTMLElement) || !viewport.contains(focused)) return
+  const item = focused.getBoundingClientRect()
+  const view = viewport.getBoundingClientRect()
+  if (item.top < view.top || item.bottom > view.bottom) focused.blur()
+}
+
 function SelectContent({
   className,
   children,
@@ -78,6 +91,7 @@ function SelectContent({
         <SelectScrollUpButton />
         <SelectPrimitive.Viewport
           data-position={position}
+          onScroll={releaseHiddenFocus}
           className={cn(
             "data-[position=popper]:h-(--radix-select-trigger-height) data-[position=popper]:w-full data-[position=popper]:min-w-(--radix-select-trigger-width)",
             position === "popper" && ""
