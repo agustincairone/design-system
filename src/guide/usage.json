@@ -1,7 +1,7 @@
 {
   "apps": {
     "pay": {
-      "version": "v0.74.0",
+      "version": "v0.74.1",
       "pieces": [
         "cards/profile-card",
         "controls/bottom-nav",
